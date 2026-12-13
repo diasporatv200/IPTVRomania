@@ -641,6 +641,10 @@
         }
 
         function esteEchipaRomanesca(ev) {
+            const sportNorm = normalizeazaText(ev.sport || "");
+            const isFootball = /\b(fotbal|football|soccer)\b/.test(sportNorm);
+            if (!isFootball) return false;
+
             const fullText = normalizeazaText([
                 ev.meci || "",
                 Array.isArray(ev.teams) ? ev.teams.join(" ") : "",
@@ -650,6 +654,10 @@
             ].join(" "));
             if (!fullText) return false;
             return ECHIPE_ROMANESTI_NORM.some(echipa => contineTermenExact(fullText, echipa));
+        }
+
+        function esteVipGolden(ev) {
+            return normalizeazaText(ev.categorie || "").includes("vip golden");
         }
 
         function potrivesteTermenInText(text, term) {
@@ -872,6 +880,12 @@
             `;
         }
 
+        function nivelPrioritateEveniment(item) {
+            if (item.isRoTeam) return 0;
+            if (item.isVipGolden) return 1;
+            return 2;
+        }
+
         function afiseazaEvenimente() {
             const rawQuery = searchInput.value.trim();
             const queryNorm = normalizeazaText(rawQuery);
@@ -881,9 +895,10 @@
             for (const ev of toateEvenimentele) {
                 if (!potrivesteSport(ev, sportSelectat)) continue;
                 const isRoTeam = esteEchipaRomanesca(ev);
+                const isVipGolden = esteVipGolden(ev);
                 const scor = calculeazaRelevanta(ev, queryNorm, isRoTeam);
                 if (scor < 0) continue;
-                filtrate.push({ ev, scor, isRoTeam });
+                filtrate.push({ ev, scor, isRoTeam, isVipGolden });
             }
 
             const totalFiltrate = filtrate.length;
@@ -903,7 +918,9 @@
             const liveItems = filtrate
                 .filter(item => esteLive(item.ev))
                 .sort((a, b) => {
-                    if (a.isRoTeam !== b.isRoTeam) return a.isRoTeam ? -1 : 1;
+                    const prioA = nivelPrioritateEveniment(a);
+                    const prioB = nivelPrioritateEveniment(b);
+                    if (prioA !== prioB) return prioA - prioB;
                     if (queryNorm && b.scor !== a.scor) return b.scor - a.scor;
                     return prioritateLiveSport(a.ev) - prioritateLiveSport(b.ev);
                 })
@@ -916,7 +933,9 @@
             const viitoareItems = filtrate
                 .filter(item => !liveSet.has(item.ev))
                 .sort((a, b) => {
-                    if (a.isRoTeam !== b.isRoTeam) return a.isRoTeam ? -1 : 1;
+                    const prioA = nivelPrioritateEveniment(a);
+                    const prioB = nivelPrioritateEveniment(b);
+                    if (prioA !== prioB) return prioA - prioB;
                     if (queryNorm && b.scor !== a.scor) return b.scor - a.scor;
                     const minA = parseMinuteDinZi(a.ev.ora);
                     const minB = parseMinuteDinZi(b.ev.ora);
