@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cum Funcționează? Ghid Instalare | TV Diaspora</title>
+    <title>Ghid Sportiv | TV Diaspora</title>
     <!-- Favicon Triunghi Verde -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 18 C28 13 34 10 38 12 L84 45 C88 47 88 53 84 55 L38 88 C34 90 28 87 28 82 Z' fill='%2322c55e'/%3E%3C/svg%3E">
     <!-- Tailwind CSS CDN -->
@@ -12,16 +12,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .glow-green {
-            box-shadow: 0 0 25px rgba(34, 197, 94, 0.25);
+            box-shadow: 0 0 25px rgba(34, 197, 94, 0.2);
         }
-        .glow-text {
-            text-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+        .live-badge {
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
         }
-        .device-btn.active,
-        .mobile-os-btn.active {
-            border-color: #22c55e;
-            background: linear-gradient(180deg, rgba(20, 83, 45, 0.45) 0%, rgba(17, 24, 39, 0.95) 100%);
-            box-shadow: 0 0 22px rgba(34, 197, 94, 0.22);
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
@@ -39,7 +40,7 @@
             <nav class="hidden lg:flex items-center gap-8 lg:ml-16 text-sm font-semibold">
                 <a href="index.html" class="text-white hover:text-green-400 transition">Acasă</a>
                 <a href="index.html#preturi" class="text-white hover:text-green-400 transition">Abonamente</a>
-                <a href="tutorial.html" class="text-green-400 hover:text-green-300 transition">Cum Funcționează?</a>
+                <a href="tutorial.html" class="text-white hover:text-green-400 transition">Cum Funcționează?</a>
                 <a href="index.html#faq" class="text-white hover:text-green-400 transition">Întrebări frecvente</a>
                 <a href="sport.html" class="text-green-400 hover:text-green-300 transition">GHID SPORTIV</a>
             </nav>
@@ -63,7 +64,7 @@
         <div id="mobileMenu" class="hidden lg:hidden bg-gray-900 border-b border-gray-800 px-6 py-4 space-y-3">
             <a href="index.html" class="mobile-link block text-white font-semibold py-1 hover:text-green-400">Acasă</a>
             <a href="index.html#preturi" class="mobile-link block text-white font-semibold py-1 hover:text-green-400">Abonamente</a>
-            <a href="tutorial.html" class="mobile-link block text-green-400 font-semibold py-1 hover:text-green-300">Cum Funcționează?</a>
+            <a href="tutorial.html" class="mobile-link block text-white font-semibold py-1 hover:text-green-400">Cum Funcționează?</a>
             <a href="index.html#faq" class="mobile-link block text-white font-semibold py-1 hover:text-green-400">Întrebări frecvente</a>
             <a href="sport.html" class="mobile-link block text-green-400 font-semibold py-1 hover:text-green-300">GHID SPORTIV</a>
             <a href="https://wa.me/447417323103?text=Buna%20ziua,%20doresc%20un%20test%20gratuit" target="_blank"
@@ -73,689 +74,147 @@
         </div>
     </header>
 
-    <!-- Titlu Principal + Butoane Dispozitive -->
-    <section class="py-12 sm:py-16 px-4 sm:px-6 text-center max-w-5xl mx-auto">
-        <span class="inline-block py-1 px-4 rounded-full bg-green-950/70 border border-green-500/40 text-green-400 text-xs font-bold tracking-widest uppercase mb-4">
-            Ghid Rapid de Configurare
-        </span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Cum funcționează?
-        </h1>
-        <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-10">
-            Nu ai nevoie de antenă sau echipamente speciale. Alege dispozitivul tău mai jos pentru a vedea pașii de instalare și configurare.
-        </p>
+    <!-- Bară Laterală Fixă Lipită de Stânga (Ascunsă implicit pe mobil, vizibilă pe desktop) -->
+    <aside id="sportsDrawer"
+           class="fixed left-0 top-20 bottom-0 z-40 w-64 sm:w-72 bg-[#0f1626] border-r border-gray-800 shadow-2xl transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-out flex flex-col">
 
-        <!-- Butoane Dispozitive -->
-        <div id="deviceButtons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 max-w-5xl mx-auto">
-            <button type="button" data-device="Smart TV"
-                    class="device-btn group bg-gray-900/90 hover:bg-gray-900 border border-gray-800 hover:border-green-500/60 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
-                <div class="w-12 h-12 rounded-xl bg-gray-950 border border-gray-800 group-hover:border-green-500/40 flex items-center justify-center text-green-400 text-xl transition">
-                    <i class="fa-solid fa-tv"></i>
-                </div>
-                <span class="text-xs sm:text-sm font-bold text-white">Smart TV</span>
-                <span class="text-[10px] text-gray-400">Samsung, LG, Hisense</span>
-            </button>
-
-            <button type="button" data-device="Firestick"
-                    class="device-btn group bg-gray-900/90 hover:bg-gray-900 border border-gray-800 hover:border-green-500/60 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
-                <div class="w-12 h-12 rounded-xl bg-gray-950 border border-gray-800 group-hover:border-green-500/40 flex items-center justify-center text-green-400 text-xl transition">
-                    <i class="fa-brands fa-amazon"></i>
-                </div>
-                <span class="text-xs sm:text-sm font-bold text-white">Firestick</span>
-                <span class="text-[10px] text-gray-400">Amazon Fire TV</span>
-            </button>
-
-            <button type="button" data-device="Android TV / Box"
-                    class="device-btn group bg-gray-900/90 hover:bg-gray-900 border border-gray-800 hover:border-green-500/60 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
-                <div class="w-12 h-12 rounded-xl bg-gray-950 border border-gray-800 group-hover:border-green-500/40 flex items-center justify-center text-green-400 text-xl transition">
-                    <i class="fa-brands fa-android"></i>
-                </div>
-                <span class="text-xs sm:text-sm font-bold text-white">Android TV / Box</span>
-                <span class="text-[10px] text-gray-400">Google TV & TV Box</span>
-            </button>
-
-            <button type="button" data-device="Mobil / Tabletă"
-                    class="device-btn group bg-gray-900/90 hover:bg-gray-900 border border-gray-800 hover:border-green-500/60 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
-                <div class="w-12 h-12 rounded-xl bg-gray-950 border border-gray-800 group-hover:border-green-500/40 flex items-center justify-center text-green-400 text-xl transition">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                </div>
-                <span class="text-xs sm:text-sm font-bold text-white">Mobil / Tabletă</span>
-                <span class="text-[10px] text-gray-400">Android & Apple (iOS)</span>
-            </button>
-
-            <button type="button" data-device="PC / Laptop"
-                    class="device-btn col-span-2 sm:col-span-1 group bg-gray-900/90 hover:bg-gray-900 border border-gray-800 hover:border-green-500/60 rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2.5 transition cursor-pointer">
-                <div class="w-12 h-12 rounded-xl bg-gray-950 border border-gray-800 group-hover:border-green-500/40 flex items-center justify-center text-green-400 text-xl transition">
-                    <i class="fa-solid fa-laptop"></i>
-                </div>
-                <span class="text-xs sm:text-sm font-bold text-white">PC / Laptop</span>
-                <span class="text-[10px] text-gray-400">Windows & Web Player</span>
+        <!-- Antet Bară Sporturi -->
+        <div class="px-3.5 py-2.5 border-b border-gray-800 flex items-center justify-between flex-shrink-0">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+                <i class="fa-solid fa-trophy text-green-400"></i>
+                Sporturi
+            </span>
+            <button id="resetSportBtn" type="button"
+                    class="hidden text-[11px] text-green-400 hover:underline font-semibold">
+                Reset
             </button>
         </div>
 
-        <p id="deviceHint" class="text-xs text-gray-500 mt-5">
-            Apasă pe un buton de mai sus (de exemplu <strong class="text-gray-300">Smart TV</strong>, <strong class="text-gray-300">Firestick</strong>, <strong class="text-gray-300">Android TV / Box</strong>, <strong class="text-gray-300">Mobil / Tabletă</strong> sau <strong class="text-gray-300">PC / Laptop</strong>) pentru a afișa instrucțiunile.
+        <!-- Lista Sporturilor (fără scrollbar) -->
+        <div id="sportsSidebar" class="no-scrollbar flex-1 overflow-y-auto px-2 py-1.5 space-y-0.5">
+            <!-- Populat automat din JS -->
+        </div>
+    </aside>
+
+    <!-- Buton Slide Fixat în Partea de Stânga a Ecranului (rămâne pe loc la scroll sus/jos) -->
+    <button id="toggleDrawerBtn" type="button"
+            aria-label="Ascunde sau arată lista de sporturi"
+            class="fixed left-0 md:left-64 sm:md:left-72 top-24 z-30 md:z-50 w-9 h-10 bg-[#0f1626] hover:bg-gray-800 text-green-400 border border-l-0 border-gray-700 rounded-r-xl flex items-center justify-center shadow-lg transition-all duration-300 ease-out">
+        <i id="drawerArrow" class="fa-solid fa-angles-left text-xs transition-transform duration-300"></i>
+    </button>
+
+    <!-- Header Ghid + Bara de Căutare + Filtre Rapide -->
+    <section class="py-8 sm:py-10 px-4 sm:px-6 max-w-6xl mx-auto text-center">
+        <span class="inline-block py-1 px-4 rounded-full bg-green-950/70 border border-green-500/40 text-green-400 text-xs font-bold tracking-widest uppercase mb-3">
+            Program Sportiv Actualizat
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Ghid <span class="text-green-400">Sportiv</span>
+        </h1>
+
+        <!-- Mesaj motivant alb sub titlu -->
+        <p class="mt-4 mb-6 text-white font-semibold tracking-wide text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            Nu rata nici un eveniment sportiv! Găsești în câteva secunde meciurile, galele și competițiile care contează și treci instant la vizionare.
         </p>
+
+        <!-- Descriere tehnică cu spațiu deasupra și dedesubt -->
+        <p class="text-gray-400 text-xs sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+            Caută după echipă, meci, luptător sau eveniment sportiv și vezi exact numele canalului și categoria din grila de programe.
+        </p>
+
+        <!-- Input Search -->
+        <div class="relative max-w-2xl mx-auto">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+            <input
+                id="searchInput"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Exemple: FCSB, Universitatea Craiova, Rapid, CFR Cluj..."
+                class="w-full bg-gray-900 border-2 border-gray-800 focus:border-green-500 rounded-2xl py-4 pl-12 pr-12 text-white placeholder-gray-500 text-sm sm:text-base outline-none transition glow-green"
+            />
+            <button id="clearSearch" type="button" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-sm" aria-label="Șterge căutarea">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Filtre Rapide Sub Bara de Search -->
+        <div id="quickFilters" class="flex flex-wrap items-center justify-center gap-2 mt-5">
+            <button type="button" data-sport="ALL" class="quick-filter-btn bg-green-500 text-black font-bold px-3.5 py-1.5 rounded-full text-xs transition">
+                Toate sporturile
+            </button>
+            <button type="button" data-sport="Fotbal" class="quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
+                ⚽ Fotbal
+            </button>
+            <button type="button" data-sport="Sporturi de contact" class="quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
+                🥊 Box & MMA / UFC
+            </button>
+            <button type="button" data-sport="Baschet" class="quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
+                🏀 Baschet
+            </button>
+            <button type="button" data-sport="Tenis" class="quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
+                🎾 Tenis
+            </button>
+            <button type="button" data-sport="Motorsport" class="quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
+                🏎️ Motorsport
+            </button>
+        </div>
+
+        <div class="mt-4 text-xs text-gray-500" id="statusBar">
+            Se încarcă programul evenimentelor sportive...
+        </div>
     </section>
 
-    <!-- Informațiile de dedesubt (ascunse inițial) -->
-    <div id="tutorialDetails" class="hidden">
+    <!-- Conținut Principal: LIVE + Ce urmează -->
+    <main class="pb-16 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
 
-        <!-- Bară status dispozitiv selectat -->
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-6">
-            <div class="bg-gray-900/80 border border-green-500/30 rounded-2xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 text-xs sm:text-sm">
-                    <span class="inline-block w-2 h-2 rounded-full bg-green-400"></span>
-                    <span class="text-gray-300">Dispozitiv selectat:</span>
-                    <strong id="selectedDeviceLabel" class="text-green-400 font-extrabold">Smart TV</strong>
-                </div>
-                <button id="hideDetailsBtn" type="button"
-                        class="text-xs text-gray-400 hover:text-white font-semibold flex items-center gap-1.5 transition cursor-pointer">
-                    <i class="fa-solid fa-chevron-up"></i>
-                    <span>Ascunde detaliile</span>
-                </button>
+        <!-- Secțiunea LIVE ACUM -->
+        <section id="liveSection" class="hidden">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="live-badge inline-flex items-center gap-2 bg-red-600 text-white text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                    LIVE
+                </span>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white">În desfășurare acum</h2>
+                <span id="liveCount" class="text-xs text-gray-400"></span>
             </div>
+            <div id="liveContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- Secțiunea CE URMEAZĂ / PROGRAM DUPĂ ORĂ -->
+        <section id="upcomingSection">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-regular fa-clock text-green-400 text-lg"></i>
+                    <h2 id="upcomingTitle" class="text-lg sm:text-xl font-extrabold text-white">
+                        Urmează curând
+                    </h2>
+                </div>
+                <span id="upcomingCount" class="text-xs text-gray-400"></span>
+            </div>
+            <div id="upcomingContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- Mesaj când nu există rezultate -->
+        <div id="emptyState" class="hidden text-center py-12 bg-gray-900/50 border border-gray-800 rounded-2xl">
+            <i class="fa-solid fa-tv text-3xl text-gray-600 mb-3"></i>
+            <h3 class="text-white font-bold text-base mb-1">Nu am găsit niciun eveniment pentru această căutare</h3>
+            <p class="text-gray-400 text-xs max-w-md mx-auto mb-4">
+                Încearcă un alt cuvânt cheie sau alege alt sport din filtre ori din bara din stânga.
+            </p>
+            <a href="https://wa.me/447417323103?text=Buna%20ziua,%20pe%20ce%20canal%20pot%20vedea%20meciul..." target="_blank"
+               class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 text-black font-bold px-4 py-2 rounded-xl text-xs transition">
+                <i class="fa-brands fa-whatsapp"></i> Întreabă pe WhatsApp
+            </a>
         </div>
 
-        <!-- Secțiunea dedicată pentru MOBIL / TABLETĂ (Android sau Apple iOS) -->
-        <section id="mobileOsSection" class="hidden pb-12 px-4 sm:px-6 max-w-6xl mx-auto">
-            <div class="bg-gradient-to-b from-green-950/30 to-gray-900/90 border-2 border-green-500/60 rounded-3xl p-6 sm:p-10 shadow-2xl glow-green">
-                <div class="text-center max-w-2xl mx-auto mb-8">
-                    <span class="inline-block bg-green-500 text-black text-[11px] font-black uppercase px-3 py-1 rounded-full mb-3">
-                        Mobil & Tabletă
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-                        Alege sistemul de operare
-                    </h2>
-                    <p class="text-gray-300 text-xs sm:text-sm mt-2">
-                        Selectează <strong>Android</strong> sau <strong>Apple (iOS)</strong> pentru aplicația recomandată și linkul de descărcare.
-                    </p>
-                </div>
+    </main>
 
-                <!-- Cele 2 opțiuni: Android sau Apple (iOS) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8">
-                    <button type="button" id="btnOsAndroid" data-os="android"
-                            class="mobile-os-btn bg-gray-950/90 hover:bg-gray-900 border border-gray-800 hover:border-green-500/60 rounded-2xl p-5 flex items-center justify-center gap-3.5 transition cursor-pointer">
-                        <i class="fa-brands fa-android text-green-400 text-2xl"></i>
-                        <div class="text-left">
-                            <div class="text-base font-extrabold text-white">Android</div>
-                            <div class="text-[11px] text-gray-400">Telefon & Tabletă Android</div>
-                        </div>
-                    </button>
-
-                    <button type="button" id="btnOsIos" data-os="ios"
-                            class="mobile-os-btn bg-gray-950/90 hover:bg-gray-900 border border-gray-800 hover:border-green-500/60 rounded-2xl p-5 flex items-center justify-center gap-3.5 transition cursor-pointer">
-                        <i class="fa-brands fa-apple text-green-400 text-2xl"></i>
-                        <div class="text-left">
-                            <div class="text-base font-extrabold text-white">Apple (iOS)</div>
-                            <div class="text-[11px] text-gray-400">iPhone & iPad</div>
-                        </div>
-                    </button>
-                </div>
-
-                <!-- Conținut Android: Golden Player + Smarters IPTV (fără link de download la Smarters IPTV) -->
-                <div id="androidGuideCard" class="hidden space-y-6">
-                    <div class="bg-gray-950/80 border border-green-500/40 rounded-2xl p-6 sm:p-8">
-                        <div class="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-gray-800 pb-6 mb-6">
-                            <div class="flex items-center gap-4">
-                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-900 border border-green-500/40 flex items-center justify-center p-2 flex-shrink-0 overflow-hidden">
-                                    <img src="https://api.upcenter.net/uploads/1792086183052-481030986.jpeg" alt="Golden Player"
-                                         class="w-full h-full object-contain rounded-xl">
-                                </div>
-                                <div class="text-left">
-                                    <span class="inline-block bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-1">
-                                        Recomandat Android
-                                    </span>
-                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">Golden Player</h3>
-                                    <p class="text-gray-400 text-xs sm:text-sm mt-1">
-                                        Descarci aplicația, o instalezi pe telefon/tabletă, iar datele/codurile afișate le trimiți direct pe WhatsApp pentru activare.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <a href="https://get.upcenter.net/Android/GOLDEN-PLAYER.apk" target="_blank" rel="noopener noreferrer"
-                               class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-green-500/20 whitespace-nowrap">
-                                <i class="fa-solid fa-download"></i>
-                                <span>Descarcă Golden Player</span>
-                            </a>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gray-900/90 border border-gray-800 rounded-xl p-4">
-                            <p class="text-xs sm:text-sm text-gray-300">
-                                După instalare și deschidere, trimite-ne datele/codurile tale pe WhatsApp și îți activăm accesul rapid.
-                            </p>
-                            <a href="https://wa.me/447417323103?text=Buna%20ziua,%20am%20instalat%20Golden%20Player%20pe%20Android%20si%20doresc%20activare" target="_blank"
-                               class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition whitespace-nowrap">
-                                <i class="fa-brands fa-whatsapp text-base"></i>
-                                <span>Trimite pe WhatsApp</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="bg-gray-950/80 border border-green-500/40 rounded-2xl p-6 sm:p-8">
-                        <div class="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-gray-800 pb-6 mb-6">
-                            <div class="flex items-center gap-4">
-                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-900 border border-green-500/40 flex items-center justify-center p-2 flex-shrink-0 overflow-hidden">
-                                    <img src="https://smartersplayer.tv/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.81f25f9d.png&w=128&q=75" alt="Smarters IPTV"
-                                         class="w-full h-full object-contain rounded-xl">
-                                </div>
-                                <div class="text-left">
-                                    <span class="inline-block bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-1">
-                                        Compatibil Android
-                                    </span>
-                                    <h3 class="text-xl sm:text-2xl font-extrabold text-white">Smarters IPTV</h3>
-                                    <p class="text-gray-400 text-xs sm:text-sm mt-1">
-                                        Folosești Smarters IPTV pe telefonul sau tableta ta Android, iar datele afișate în aplicație le trimiți direct pe WhatsApp pentru activare.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gray-900/90 border border-gray-800 rounded-xl p-4">
-                            <p class="text-xs sm:text-sm text-gray-300">
-                                După deschiderea Smarters IPTV pe Android, trimite-ne datele tale pe WhatsApp pentru activare rapidă.
-                            </p>
-                            <a href="https://wa.me/447417323103?text=Buna%20ziua,%20folosesc%20Smarters%20IPTV%20pe%20Android%20si%20doresc%20activare" target="_blank"
-                               class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition whitespace-nowrap">
-                                <i class="fa-brands fa-whatsapp text-base"></i>
-                                <span>Trimite pe WhatsApp</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Conținut Apple (iOS): IBO Player -->
-                <div id="iosGuideCard" class="hidden bg-gray-950/80 border border-green-500/40 rounded-2xl p-6 sm:p-8">
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-gray-800 pb-6 mb-6">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-900 border border-green-500/40 flex items-center justify-center p-2 flex-shrink-0">
-                                <img src="https://iboplayer.com/assets/ibo-player-logo-tZ0LjXtY.webp" alt="IBO Player"
-                                     class="w-full h-full object-contain">
-                            </div>
-                            <div class="text-left">
-                                <span class="inline-block bg-green-500/20 border border-green-400/40 text-green-300 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-1">
-                                    Recomandat Apple (iOS)
-                                </span>
-                                <h3 class="text-xl sm:text-2xl font-extrabold text-white">IBO Player</h3>
-                                <p class="text-gray-400 text-xs sm:text-sm mt-1">
-                                    Descarci aplicația din Apple App Store, iar datele/codurile afișate le trimiți direct pe WhatsApp pentru activare.
-                                </p>
-                            </div>
-                        </div>
-
-                        <a href="https://apps.apple.com/ro/app/ibo-player/id1547652240?l=ro" target="_blank" rel="noopener noreferrer"
-                           class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-green-500/20 whitespace-nowrap">
-                            <i class="fa-brands fa-apple text-base"></i>
-                            <span>Descarcă din App Store</span>
-                        </a>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gray-900/90 border border-gray-800 rounded-xl p-4">
-                        <p class="text-xs sm:text-sm text-gray-300">
-                            După instalare și deschidere pe iPhone sau iPad, trimite-ne datele/codurile tale pe WhatsApp și îți activăm accesul rapid.
-                        </p>
-                        <a href="https://wa.me/447417323103?text=Buna%20ziua,%20am%20instalat%20IBO%20Player%20pe%20iOS%20si%20doresc%20activare" target="_blank"
-                           class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition whitespace-nowrap">
-                            <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>Trimite pe WhatsApp</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Secțiunea dedicată pentru PC / LAPTOP (Golden Player + Web Player + Smarters IPTV) -->
-        <section id="pcGuideSection" class="hidden pb-12 px-4 sm:px-6 max-w-6xl mx-auto">
-            <div class="bg-gradient-to-b from-green-950/30 to-gray-900/90 border-2 border-green-500/60 rounded-3xl p-6 sm:p-10 shadow-2xl glow-green space-y-6">
-                <div class="text-center max-w-2xl mx-auto">
-                    <span class="inline-block bg-green-500 text-black text-[11px] font-black uppercase px-3 py-1 rounded-full mb-3">
-                        PC & Laptop
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-                        Recomandări <span class="text-green-400">aplicații</span> pentru PC / Laptop
-                    </h2>
-                    <p class="text-gray-300 text-xs sm:text-sm mt-2">
-                        Poți instala aplicația dedicată pentru Windows, poți folosi direct <strong>Web Player</strong> în browser sau poți folosi <strong>Smarters IPTV</strong>, iar datele le trimiți pe WhatsApp.
-                    </p>
-                </div>
-
-                <!-- Card 1: Golden Player (Windows) -->
-                <div class="bg-gray-950/80 border border-green-500/40 rounded-2xl p-6 sm:p-8">
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-gray-800 pb-6 mb-6">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-900 border border-green-500/40 flex items-center justify-center p-2 flex-shrink-0 overflow-hidden">
-                                <img src="https://api.upcenter.net/uploads/1792086183052-481030986.jpeg" alt="Golden Player"
-                                     class="w-full h-full object-contain rounded-xl">
-                            </div>
-                            <div class="text-left">
-                                <span class="inline-block bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-1">
-                                    Aplicație Windows
-                                </span>
-                                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Golden Player</h3>
-                                <p class="text-gray-400 text-xs sm:text-sm mt-1">
-                                    Descarci executabilul pentru Windows, îl instalezi pe PC sau laptop, iar datele afișate le trimiți pe WhatsApp.
-                                </p>
-                            </div>
-                        </div>
-
-                        <a href="https://get.upcenter.net/Windows/GOLDEN-PLAYER.exe" target="_blank" rel="noopener noreferrer"
-                           class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-green-500/20 whitespace-nowrap">
-                            <i class="fa-solid fa-download"></i>
-                            <span>Descarcă Golden Player</span>
-                        </a>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gray-900/90 border border-gray-800 rounded-xl p-4">
-                        <p class="text-xs sm:text-sm text-gray-300">
-                            După instalarea pe Windows, trimite-ne datele tale pe WhatsApp pentru activare rapidă.
-                        </p>
-                        <a href="https://wa.me/447417323103?text=Buna%20ziua,%20am%20instalat%20Golden%20Player%20pe%20PC/Laptop%20si%20doresc%20activare" target="_blank"
-                           class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition whitespace-nowrap">
-                            <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>Trimite pe WhatsApp</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card 2: Golden Web Player -->
-                <div class="bg-gray-950/80 border border-green-500/40 rounded-2xl p-6 sm:p-8">
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-gray-800 pb-6 mb-6">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-900 border border-green-500/40 flex items-center justify-center p-2 flex-shrink-0 overflow-hidden">
-                                <img src="https://api.upcenter.net/uploads/1792086183052-481030986.jpeg" alt="Golden Web Player"
-                                     class="w-full h-full object-contain rounded-xl">
-                            </div>
-                            <div class="text-left">
-                                <span class="inline-block bg-green-500/20 border border-green-400/40 text-green-300 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-1">
-                                    Direct în Browser
-                                </span>
-                                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Golden Web Player</h3>
-                                <p class="text-gray-400 text-xs sm:text-sm mt-1">
-                                    Lansezi direct Web Player-ul în browser, fără instalare, iar datele/codurile le trimiți pe WhatsApp pentru activare.
-                                </p>
-                            </div>
-                        </div>
-
-                        <a href="http://goldenplayer.cc/#/login" target="_blank" rel="noopener noreferrer"
-                           class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-green-500/20 whitespace-nowrap">
-                            <i class="fa-solid fa-up-right-from-square"></i>
-                            <span>Lansează Web Player</span>
-                        </a>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gray-900/90 border border-gray-800 rounded-xl p-4">
-                        <p class="text-xs sm:text-sm text-gray-300">
-                            După deschiderea Web Player-ului, trimite-ne datele tale pe WhatsApp pentru activare rapidă.
-                        </p>
-                        <a href="https://wa.me/447417323103?text=Buna%20ziua,%20folosesc%20Golden%20Web%20Player%20pe%20PC/Laptop%20si%20doresc%20activare" target="_blank"
-                           class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition whitespace-nowrap">
-                            <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>Trimite pe WhatsApp</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Card 3: Smarters IPTV (fără link de download) -->
-                <div class="bg-gray-950/80 border border-green-500/40 rounded-2xl p-6 sm:p-8">
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-gray-800 pb-6 mb-6">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-900 border border-green-500/40 flex items-center justify-center p-2 flex-shrink-0 overflow-hidden">
-                                <img src="https://smartersplayer.tv/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.81f25f9d.png&w=128&q=75" alt="Smarters IPTV"
-                                     class="w-full h-full object-contain rounded-xl">
-                            </div>
-                            <div class="text-left">
-                                <span class="inline-block bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-1">
-                                    Compatibil PC / Laptop
-                                </span>
-                                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Smarters IPTV</h3>
-                                <p class="text-gray-400 text-xs sm:text-sm mt-1">
-                                    Folosești Smarters IPTV pe PC sau laptop, iar datele afișate în aplicație le trimiți direct pe WhatsApp pentru activare.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gray-900/90 border border-gray-800 rounded-xl p-4">
-                        <p class="text-xs sm:text-sm text-gray-300">
-                            După deschiderea Smarters IPTV pe PC sau laptop, trimite-ne datele tale pe WhatsApp pentru activare rapidă.
-                        </p>
-                        <a href="https://wa.me/447417323103?text=Buna%20ziua,%20folosesc%20Smarters%20IPTV%20pe%20PC/Laptop%20si%20doresc%20activare" target="_blank"
-                           class="w-full sm:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-4 py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition whitespace-nowrap">
-                            <i class="fa-brands fa-whatsapp text-base"></i>
-                            <span>Trimite pe WhatsApp</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Bloc suplimentar pentru FIRESTICK: Downloader & Caută (Search) -->
-        <section id="firestickDownloaderSection" class="hidden pb-8 px-4 sm:px-6 max-w-6xl mx-auto">
-            <div class="bg-gray-900/90 border border-amber-400/40 rounded-3xl p-6 sm:p-8 shadow-xl">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-950 border border-gray-800 flex items-center justify-center p-2 flex-shrink-0 overflow-hidden">
-                            <img src="https://m.media-amazon.com/images/I/31KVvZnHbuL.png" alt="Downloader"
-                                 class="w-full h-full object-contain rounded-xl">
-                        </div>
-                        <div class="text-left">
-                            <span class="inline-block bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full mb-1">
-                                Pas Necesar pe Firestick
-                            </span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-white">
-                                Descarcă aplicațiile prin <span class="text-green-400">Downloader</span>
-                            </h2>
-                            <p class="text-gray-300 text-xs sm:text-sm mt-1.5 max-w-2xl leading-relaxed">
-                                Pe Amazon Firestick, aplicațiile se instalează cu ajutorul aplicației <strong>Downloader</strong>. Dacă nu ai aplicația <strong>Downloader</strong> instalată deja, mergi în meniul principal pe funcția <strong>Caută (Search)</strong>, scrie <strong>Downloader</strong> și instaleaz-o.
-                            </p>
-                        </div>
-                    </div>
-
-                    <a href="https://wa.me/447417323103?text=Buna%20ziua,%20sunt%20pe%20Firestick%20si%20doresc%20ajutor%20cu%20Downloader%20si%20activarea" target="_blank"
-                       class="w-full md:w-auto bg-green-500 hover:bg-green-400 text-black font-bold px-5 py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-green-500/20 whitespace-nowrap">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Trimite datele pe WhatsApp</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Secțiunea APLICAȚIE RECOMANDATĂ (Duplecast pentru TV / Smarters IPTV pentru Firestick & Android TV/Box) -->
-        <section id="featuredAppSection" class="pb-12 px-4 sm:px-6 max-w-6xl mx-auto">
-            <div class="bg-gradient-to-b from-green-950/30 to-gray-900/90 border-2 border-green-500/60 rounded-3xl p-6 sm:p-10 shadow-2xl relative glow-green">
-                
-                <!-- Antet Aplicație Recomandată -->
-                <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-gray-800 pb-8 mb-8">
-                    <div class="text-center md:text-left">
-                        <span class="inline-block bg-green-500 text-black text-[11px] font-black uppercase px-3 py-1 rounded-full mb-3">
-                            Aplicație Recomandată
-                        </span>
-                        <h2 id="featuredAppTitle" class="text-2xl sm:text-4xl font-extrabold text-white">
-                            Sugerăm aplicația <span class="text-green-400">Duplecast</span>
-                        </h2>
-                        <p id="featuredAppDesc" class="text-gray-300 text-xs sm:text-sm mt-2 max-w-xl">
-                            Este una dintre cele mai rapide și stabile aplicații pentru Smart TV (Samsung, LG, Android). Meniu în limba română, fără blocaje și cu încărcare instantanee a canalelor.
-                        </p>
-                    </div>
-                    
-                    <!-- Logo Oficial în Dreapta -->
-                    <div id="featuredAppLogoBox" class="bg-gray-950/90 border border-green-500/40 px-7 py-5 rounded-2xl flex items-center gap-4 shadow-lg">
-                        <img id="featuredAppLogo" src="https://duplecast.com/app/views/client/duplecast/images/duplecast_logo.png" alt="Duplecast"
-                             class="h-16 sm:h-20 w-auto object-contain">
-                        <div class="text-left">
-                            <div id="featuredAppName" class="text-lg font-black tracking-tight text-white leading-none">
-                                Duple<span class="text-green-400">cast</span>
-                            </div>
-                            <div id="featuredAppSub" class="text-[10px] text-gray-400 uppercase tracking-widest mt-1">IPTV Player</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cei 3 Pași Simpli -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    
-                    <!-- Pasul 1 -->
-                    <div class="bg-gray-900/80 border border-gray-800 p-6 rounded-2xl flex flex-col justify-between hover:border-green-500/40 transition">
-                        <div>
-                            <div class="w-10 h-10 rounded-full bg-green-500 text-black font-black flex items-center justify-center text-lg mb-4 shadow-lg shadow-green-500/20">
-                                1
-                            </div>
-                            <h3 class="text-lg font-bold text-white mb-2">Instalezi Aplicația</h3>
-                            <p id="step1Desc" class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">
-                                Deschizi magazinul de aplicații de pe televizor (Samsung Apps, LG Content Store sau Google Play) și cauți <strong>Duplecast</strong>.
-                            </p>
-                        </div>
-                        <div class="bg-gray-950/70 p-3 rounded-xl border border-gray-800/80 text-[11px] text-gray-400 flex items-center gap-2">
-                            <i class="fa-solid fa-download text-green-400"></i> Descarcă și deschide aplicația
-                        </div>
-                    </div>
-
-                    <!-- Pasul 2 -->
-                    <div class="bg-gray-900/80 border border-gray-800 p-6 rounded-2xl flex flex-col justify-between hover:border-green-500/40 transition">
-                        <div>
-                            <div class="w-10 h-10 rounded-full bg-green-500 text-black font-black flex items-center justify-center text-lg mb-4 shadow-lg shadow-green-500/20">
-                                2
-                            </div>
-                            <h3 id="step2Title" class="text-lg font-bold text-white mb-2">Apasă „Add Playlist”</h3>
-                            <p id="step2Desc" class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">
-                                După ce deschizi aplicația, apasă pe ecran butonul <strong>Add Playlist</strong>. Vor apărea codurile unice ale televizorului tău.
-                            </p>
-                        </div>
-                        <div id="step2Codes" class="space-y-1.5 bg-gray-950 p-3 rounded-xl border border-gray-800 text-xs font-mono text-green-300">
-                            <div>• Device ID</div>
-                            <div>• Device Key (sau MAC Address)</div>
-                        </div>
-                    </div>
-
-                    <!-- Pasul 3 -->
-                    <div class="bg-gray-900/80 border border-gray-800 p-6 rounded-2xl flex flex-col justify-between hover:border-green-500/40 transition">
-                        <div>
-                            <div class="w-10 h-10 rounded-full bg-green-500 text-black font-black flex items-center justify-center text-lg mb-4 shadow-lg shadow-green-500/20">
-                                3
-                            </div>
-                            <h3 class="text-lg font-bold text-white mb-2">Furnizezi Datele</h3>
-                            <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">
-                                Ne transmiți o poză sau codurile afișate pe ecran pe WhatsApp. Noi adăugăm lista și activăm serviciul de la distanță.
-                            </p>
-                        </div>
-                        <div class="bg-gray-950/70 p-3 rounded-xl border border-gray-800/80 text-[11px] text-green-400 font-semibold flex items-center gap-2">
-                            <i class="fa-solid fa-circle-check text-green-400"></i> Canalele pornesc imediat
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Secțiune: Acceptăm și alte aplicații -->
-        <section id="otherAppsSection" class="py-8 px-4 sm:px-6 max-w-7xl mx-auto">
-            <div class="text-center mb-10">
-                <span class="text-green-400 text-xs font-bold tracking-widest uppercase">Compatibilitate Extinsă</span>
-                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Acceptăm și alte aplicații</h2>
-                <p class="text-gray-400 text-xs sm:text-sm max-w-xl mx-auto mt-2">
-                    Dacă ai deja o aplicație instalată pe dispozitiv, o putem activa la fel de ușor — trimite-ne datele afișate direct pe WhatsApp:
-                </p>
-            </div>
-
-            <div id="otherAppsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-                
-                <!-- Card Duplecast (folosit când Smarters IPTV este recomandarea principală) -->
-                <div id="cardDuplecast" class="hidden p-5 rounded-2xl bg-gray-900/60 border border-gray-800 hover:border-green-500/40 transition flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-16 h-16 rounded-xl bg-gray-950 border border-gray-800 flex items-center justify-center shadow-md p-2 flex-shrink-0">
-                                <img src="https://duplecast.com/app/views/client/duplecast/images/duplecast_logo.png" alt="Duplecast"
-                                     class="w-full h-full object-contain">
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-black text-white tracking-tight leading-tight">Duplecast</h3>
-                                <span class="text-[10px] text-green-400 font-bold uppercase tracking-wider">Device ID + Key</span>
-                            </div>
-                        </div>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Aplicație rapidă și stabilă, cu meniu în limba română și încărcare rapidă a canalelor.
-                        </p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-3">
-                        <span class="text-[10px] text-gray-500 uppercase font-semibold block mb-1">Disponibil pe:</span>
-                        <div class="flex flex-wrap gap-1 text-[11px] text-gray-300">
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Fire TV</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Android TV</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Smart TV</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 1. IBO Player cu Logo -->
-                <div id="cardIbo" class="p-5 rounded-2xl bg-gray-900/60 border border-gray-800 hover:border-green-500/40 transition flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-16 h-16 rounded-xl bg-gray-950 border border-gray-800 flex items-center justify-center shadow-md p-2 flex-shrink-0">
-                                <img src="https://iboplayer.com/assets/ibo-player-logo-tZ0LjXtY.webp" alt="IBO Player"
-                                     class="w-full h-full object-contain">
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-black text-white tracking-tight leading-tight">IBO Player</h3>
-                                <span class="text-[10px] text-red-400 font-bold uppercase tracking-wider">Device ID + Key</span>
-                            </div>
-                        </div>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Extrem de răspândită pe toate mărcile de Smart TV, include ghid TV (EPG) complet și suport pentru subtitrări.
-                        </p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-3">
-                        <span class="text-[10px] text-gray-500 uppercase font-semibold block mb-1">Disponibil pe:</span>
-                        <div class="flex flex-wrap gap-1 text-[11px] text-gray-300">
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Samsung</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">LG</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Android</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Apple TV</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Smarters IPTV cu Logo -->
-                <div id="cardSmarters" class="p-5 rounded-2xl bg-gray-900/60 border border-gray-800 hover:border-green-500/40 transition flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-16 h-16 rounded-xl bg-gray-950 border border-gray-800 flex items-center justify-center shadow-md p-2 flex-shrink-0">
-                                <img src="https://smartersplayer.tv/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.81f25f9d.png&w=128&q=75" alt="Smarters IPTV"
-                                     class="w-full h-full object-contain">
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-black text-white tracking-tight leading-tight">Smarters IPTV</h3>
-                                <span class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">Xtream / M3U</span>
-                            </div>
-                        </div>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Player popular și ușor de folosit pentru televizoare, boxe și dispozitive mobile, cu organizare clară pe categorii și VOD.
-                        </p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-3">
-                        <span class="text-[10px] text-gray-500 uppercase font-semibold block mb-1">Disponibil pe:</span>
-                        <div class="flex flex-wrap gap-1 text-[11px] text-gray-300">
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Android TV</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Fire TV</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Smart TV</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Mobil / PC</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. BOB Player cu Logo -->
-                <div id="cardBob" class="p-5 rounded-2xl bg-gray-900/60 border border-gray-800 hover:border-green-500/40 transition flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-16 h-16 rounded-xl bg-gray-950 border border-gray-800 flex items-center justify-center shadow-md p-2 flex-shrink-0">
-                                <img src="https://bobplayer.com/assets/BobLogo-DMPEZ4D1.svg" alt="BOB Player"
-                                     class="w-full h-full object-contain">
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-black text-white tracking-tight leading-tight">BOB Player</h3>
-                                <span class="text-[10px] text-amber-400 font-bold uppercase tracking-wider">MAC + Device Key</span>
-                            </div>
-                        </div>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Player modern, foarte rapid la zapping, cu secțiuni clare pentru Live TV, Seriale și Filme VOD.
-                        </p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-3">
-                        <span class="text-[10px] text-gray-500 uppercase font-semibold block mb-1">Disponibil pe:</span>
-                        <div class="flex flex-wrap gap-1 text-[11px] text-gray-300">
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Samsung</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">LG</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Hisense</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Fire TV</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Smart One IPTV cu Logo -->
-                <div id="cardSmartOne" class="p-5 rounded-2xl bg-gray-900/60 border border-gray-800 hover:border-green-500/40 transition flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-16 h-16 rounded-xl bg-gray-950 border border-gray-800 flex items-center justify-center shadow-md p-2 flex-shrink-0">
-                                <img src="https://smartone-iptv.com/plugins/smart_one/images/smart-one-logo.webp" alt="Smart One"
-                                     class="w-full h-full object-contain">
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-black text-white tracking-tight leading-tight">Smart One</h3>
-                                <span class="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">MAC Address</span>
-                            </div>
-                        </div>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Aplicație excelentă pentru toate televizoarele inteligente. Necesită doar adresa MAC afișată în setările ei.
-                        </p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-3">
-                        <span class="text-[10px] text-gray-500 uppercase font-semibold block mb-1">Disponibil pe:</span>
-                        <div class="flex flex-wrap gap-1 text-[11px] text-gray-300">
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Samsung Tizen</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">LG webOS</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Hisense VIDAA</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. TiviMate cu Logo -->
-                <div id="cardTiviMate" class="p-5 rounded-2xl bg-gray-900/60 border border-gray-800 hover:border-green-500/40 transition flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-16 h-16 rounded-xl bg-gray-950 border border-gray-800 flex items-center justify-center shadow-md p-2 flex-shrink-0">
-                                <img src="https://tivimate.com/_next/static/media/logo.43uedqpjvyrb1.png" alt="TiviMate"
-                                     class="w-full h-full object-contain">
-                            </div>
-                            <div>
-                                <h3 class="text-lg font-black text-white tracking-tight leading-tight">TiviMate</h3>
-                                <span class="text-[10px] text-green-400 font-bold uppercase tracking-wider">M3U / Xtream Codes</span>
-                            </div>
-                        </div>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-4">
-                            Cea mai performantă interfață pentru Amazon Firestick și televizoare cu Android. Arată identic cu un receptor clasic.
-                        </p>
-                    </div>
-                    <div class="border-t border-gray-800/80 pt-3">
-                        <span class="text-[10px] text-gray-500 uppercase font-semibold block mb-1">Disponibil pe:</span>
-                        <div class="flex flex-wrap gap-1 text-[11px] text-gray-300">
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Amazon Firestick</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Android TV / Box</span>
-                            <span class="bg-gray-800 px-2 py-0.5 rounded">Google TV</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- FAQ -->
-        <section id="faq" class="py-12 sm:py-16 px-4 sm:px-6 max-w-4xl mx-auto">
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white text-center mb-8 sm:mb-10">Întrebări Frecvente</h2>
-            <div class="space-y-4">
-                <div class="p-5 rounded-xl bg-gray-900 border border-gray-800">
-                    <h4 class="font-bold text-white mb-2 text-sm sm:text-base">De ce viteză de internet am nevoie?</h4>
-                    <p class="text-xs sm:text-sm text-gray-400">Pentru canalele HD este recomandată o conexiune stabilă de minim 30 Mbps, iar pentru posturile 4K recomandăm cel puțin 100 Mbps.</p>
-                </div>
-                <div class="p-5 rounded-xl bg-gray-900 border border-gray-800">
-                    <h4 class="font-bold text-white mb-2 text-sm sm:text-base">Cum primesc accesul după comandă?</h4>
-                    <p class="text-xs sm:text-sm text-gray-400">După confirmarea pe WhatsApp, îți vom activa serviciul în maxim 15 minute.</p>
-                </div>
-                <div class="p-5 rounded-xl bg-gray-900 border border-gray-800">
-                    <h4 class="font-bold text-white mb-2 text-sm sm:text-base">Pot testa înainte să cumpăr?</h4>
-                    <p class="text-xs sm:text-sm text-gray-400">Da! Oferim test gratuit valabil 24 de ore pentru a verifica stabilitatea și calitatea listei pe televizorul tău.</p>
-                </div>
-            </div>
-        </section>
-
-    </div>
-
-    <!-- Butoane Flotante (Messenger & WhatsApp) -->
-    <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 flex flex-col gap-3 z-50 items-center">
-
-        <!-- WhatsApp -->
-        <a href="https://wa.me/447417323103?text=Buna%20ziua,%20doresc%20ajutor%20la%20instalare" target="_blank"
+    <!-- Buton Flotant WhatsApp -->
+    <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50">
+        <a href="https://wa.me/447417323103?text=Buna%20ziua,%20doresc%20un%20test%20gratuit" target="_blank"
            aria-label="Contact WhatsApp"
-           class="bg-green-500 hover:bg-green-400 text-black w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-2xl sm:text-3xl shadow-xl shadow-green-500/30 z-50 transition transform hover:scale-110 active:scale-95">
+           class="bg-green-500 hover:bg-green-400 text-black w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-2xl sm:text-3xl shadow-xl shadow-green-500/30 transition transform hover:scale-110 active:scale-95">
             <i class="fa-brands fa-whatsapp"></i>
         </a>
     </div>
@@ -765,197 +224,747 @@
         <p>&copy; 2026 Televiziune DIASPORA. Toate drepturile rezervate.</p>
     </footer>
 
-    <!-- Script Meniu Mobil & Selecție Dispozitiv -->
     <script>
-        const menuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const menuIcon = document.getElementById('menuIcon');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const WORKER_URL = "https://sport.diasporatv200.workers.dev";
 
-        menuBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.toggle('hidden');
-            menuIcon.classList.toggle('fa-bars', isHidden);
-            menuIcon.classList.toggle('fa-xmark', !isHidden);
-        });
+        const SPORTURI_CONFIG = [
+            { key: "ALL", label: "Toate sporturile", emoji: "📺", match: [] },
+            { key: "Fotbal", label: "Fotbal", emoji: "⚽", match: ["fotbal", "football", "soccer"] },
+            { key: "Baschet", label: "Baschet", emoji: "🏀", match: ["baschet", "basketball"] },
+            { key: "Tenis", label: "Tenis", emoji: "🎾", match: ["tenis", "tennis"] },
+            { key: "Hochei pe gheață", label: "Hochei pe gheață", emoji: "🏒", match: ["hochei", "hockey"] },
+            { key: "Fotbal american", label: "Fotbal american", emoji: "🏈", match: ["fotbal american", "american football", "nfl"] },
+            { key: "Baseball", label: "Baseball", emoji: "⚾", match: ["baseball"] },
+            { key: "Rugby", label: "Rugby", emoji: "🏉", match: ["rugby"] },
+            { key: "Volei", label: "Volei", emoji: "🏐", match: ["volei", "volleyball"] },
+            { key: "Crichet", label: "Crichet", emoji: "🏏", match: ["crichet", "cricket"] },
+            { key: "Golf", label: "Golf", emoji: "⛳", match: ["golf"] },
+            { key: "Ciclism", label: "Ciclism", emoji: "🚴", match: ["ciclism", "cycling"] },
+            { key: "Motorsport", label: "Motorsport", emoji: "🏎️", match: ["motorsport", "formula", "moto"] },
+            { key: "Sporturi de contact", label: "Sporturi de contact", emoji: "🥊", match: ["contact", "combat", "box", "boxing", "mma", "ufc"] },
+            { key: "Darts", label: "Darts", emoji: "🎯", match: ["darts"] },
+            { key: "Schi", label: "Schi", emoji: "⛷️", match: ["schi", "skiing"] },
+            { key: "Biatlon", label: "Biatlon", emoji: "🎿", match: ["biatlon", "biathlon"] },
+            { key: "Înot", label: "Înot", emoji: "🏊", match: ["înot", "inot", "swimming"] },
+            { key: "Patinaj", label: "Patinaj", emoji: "⛸️", match: ["patinaj", "skating"] },
+            { key: "Atletism", label: "Atletism", emoji: "🏃", match: ["atletism", "athletics"] },
+            { key: "Alte sporturi", label: "Alte sporturi", emoji: "🏆", match: ["alte", "other", "unspecified", "sport"] }
+        ];
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                menuIcon.classList.add('fa-bars');
-                menuIcon.classList.remove('fa-xmark');
-            });
-        });
+        const ECHIPE_FOTBAL_ROMANESTI = [
+            "FC Unirea Urziceni", "Unirea Urziceni",
+            "Politehnica Iași", "Poli Iași",
+            "Concordia Chiajna",
+            "Știința Poli Timișoara", "Poli Timișoara",
+            "Bihor Oradea", "FC Bihor",
+            "CSM Cetatea Suceava", "Cetatea Suceava",
+            "AFC Unirea Slobozia", "Unirea Slobozia",
+            "CSM Reșița",
+            "CS Afumați",
+            "Metaloglobus București", "Metaloglobus",
+            "FC ASA Târgu Mureș", "ASA Târgu Mureș",
+            "SCM Râmnicu Vâlcea", "Râmnicu Vâlcea",
+            "FC Hermannstadt", "Hermannstadt",
+            "1599 Șelimbăr", "CSC 1599 Șelimbăr", "Șelimbăr",
+            "CSM Slatina",
+            "Unirea Ungheni",
+            "AFC Metalul Buzău", "Metalul Buzău",
+            "CSA Steaua București", "CSA Steaua", "Steaua București",
+            "Gloria Bistrița",
+            "SC Popești-Leordeni", "Popești-Leordeni",
+            "Dinamo București", "FC Dinamo",
+            "CSC Dumbrăvița", "Dumbrăvița",
+            "CSL Ștefăneștii de Jos", "Ștefăneștii de Jos",
+            "Chindia Târgoviște", "Chindia",
+            "FC Bacău",
+            "Viitorul Cluj",
+            "Gloria Băneasa",
+            "CS Lotru Brezoi", "Lotru Brezoi",
+            "ACS Omega Sport București", "Omega Sport București",
+            "MSE Târgu Mureș",
+            "Flacăra Horezu",
+            "CS Gheorgheni", "Gheorgheni",
+            "CIL Blaj",
+            "CS Sporting Juniorul Vaslui", "Sporting Juniorul Vaslui",
+            "FC Voluntari II", "FC Voluntari", "Voluntari",
+            "Axiopolis Cernavodă", "Axiopolis",
+            "Progresul Spartac",
+            "ACS Mediaș 2022", "Mediaș 2022", "Gaz Metan Mediaș",
+            "Șomuz Fălticeni", "Șomuz",
+            "Astra II Giurgiu", "Astra Giurgiu",
+            "FK Csíkszereda II", "FK Csíkszereda", "Csikszereda",
+            "Sănătatea Darabani",
+            "Odorheiu Secuiesc",
+            "KSE Târgu Secuiesc", "Târgu Secuiesc",
+            "Viitorul Darabani",
+            "Crișul Chișineu-Criș", "Chișineu-Criș",
+            "Gloria Ultra",
+            "Știința Poli Timișoara II",
+            "ACS Viitorul II Târgu Jiu", "Viitorul Târgu Jiu",
+            "Șoimii Lipova",
+            "Avântul Reghin",
+            "Unirea Braniștea",
+            "CSO Filiași", "Filiași",
+            "Unirea Alba Iulia",
+            "Sporting Liești",
+            "Unirea Bascov",
+            "CSM Adjud",
+            "Progresul Fundulea",
+            "ACS Voința Limpeziș", "Voința Limpeziș",
+            "ACS Bradu Borca", "Bradu Borca",
+            "CSC Ghiroda și Giarmata Vii", "Ghiroda",
+            "CSC Peciu Nou", "Peciu Nou",
+            "ACS Diosig", "Diosig",
+            "Vulturul Mintiu Gherlii", "Mintiu Gherlii",
+            "Șoimii Gura Humorului", "Gura Humorului",
+            "Vulturii Fărcășești", "Fărcășești",
+            "CS Timișul Șag", "Timișul Șag",
+            "Sparta Râmnicu Vâlcea",
+            "ACS Speed Academy", "Speed Academy",
+            "FC Petrolul Ploiești 2", "FC Petrolul Ploiești", "Petrolul Ploiești", "Petrolul",
+            "CSM Târgu Jiu",
+            "CS Gloria Albești",
+            "USV Iași",
+            "Minaur Baia Mare", "Minaur",
+            "Sepsi OSK Sfântu Gheorghe II", "Sepsi OSK Sfântu Gheorghe", "Sepsi OSK", "Sepsi",
+            "Petrolul Potcoava",
+            "FC Academica Clinceni II", "Academica Clinceni",
+            "Oltul Curtișoara",
+            "Industria Galda de Jos", "Galda de Jos",
+            "Viitorul Onești",
+            "CSO Tricolorul Breaza", "Tricolorul Breaza",
+            "Flacăra Moreni",
+            "Sănătatea Cluj",
+            "CS Minerul Lupeni", "Minerul Lupeni",
+            "CS Național Sebiș", "Național Sebiș",
+            "Olimpic Cetate Râșnov", "Cetate Râșnov",
+            "CS Avântul Periam", "Avântul Periam",
+            "CSM Pașcani",
+            "Minerul Ocna Dej", "Ocna Dej",
+            "Urban Titu",
+            "Jiul Petroșani", "Jiul",
+            "CSM Olimpia Satu Mare", "Olimpia Satu Mare",
+            "Progresul Șomcuta Mare", "Șomcuta Mare",
+            "FC Unirea Dej", "Unirea Dej",
+            "Ceahlăul Piatra Neamț", "Ceahlăul",
+            "ACS ARO Muscelul Câmpulung", "Muscelul Câmpulung",
+            "Înainte Modelu", "ACS Înainte Modelu",
+            "Lotus Băile Felix", "Băile Felix",
+            "CSO Plopeni",
+            "Metalurgistul Cugir",
+            "SCM Zalău",
+            "Tractorul Cetate",
+            "CSM Deva",
+            "Progresul Pecica",
+            "Fortuna Becicherecu Mic", "Becicherecu Mic",
+            "Avântul Buzău",
+            "Gilortul Târgu Cărbunești", "Gilortul",
+            "Hușana Huși",
+            "CSM Bacău",
+            "Viitorul Ianca",
+            "Poseidon 2 Mai",
+            "Mostiștea Ulmu",
+            "Recolta Gheorghe Doja",
+            "FC Ozana Târgu Neamț", "Ozana Târgu Neamț",
+            "Viitorul Dăești",
+            "FC Bistrița",
+            "ACS Sport Team",
+            "Dacia Unirea Brăila", "Dacia Brăila",
+            "CS Medgidia",
+            "Crișul Sântandrei", "Sântandrei",
+            "Olimpia MCMXXI Satu Mare",
+            "CSO Băicoi",
+            "CSU Alba Iulia",
+            "FC Dinamo II București",
+            "Cetatea Turnu Măgurele", "Turnu Măgurele",
+            "CSM Alexandria",
+            "Bradul Putna",
+            "FCU Craiova", "FC U Craiova",
+            "Ciucaș Tărlungeni",
+            "CS U Craiova II", "Universitatea Craiova", "U Craiova",
+            "FC Pucioasa",
+            "Phoenix Buziaș",
+            "CSU Galați",
+            "CSM Codlea",
+            "Retezatul Hațeg",
+            "ASC Corona Brașov", "Corona Brașov",
+            "SR Brașov",
+            "CS Tunari",
+            "Cozia Călimănești",
+            "Dunărea Călărași",
+            "FC Rapid II București", "FC Rapid București", "Rapid București", "Rapid",
+            "Olimpic Zărnești",
+            "Agricola Borcea",
+            "FC Botoșani 2", "FC Botoșani", "Botoșani",
+            "CS Blejoi",
+            "CS Păulești",
+            "CSM Râmnicu Sărat",
+            "FCV Farul II Constanța", "FCV Farul Constanța", "Farul Constanța", "Farul",
+            "Aerostar Bacău",
+            "CS Inter Ilfov",
+            "Victoria Ineu",
+            "CSM Sighetu Marmației", "Sighetu Marmației",
+            "FC Argeș II Pitești", "FC Argeș Pitești", "Argeș Pitești", "FC Argeș",
+            "CSM Vaslui",
+            "AS CFR Brașov",
+            "CSM Olimpia Salonta", "Salonta",
+            "Victoria Carei",
+            "Chimia Brazi", "CS Chimia Brazi",
+            "Ripensia Timișoara", "Ripensia",
+            "ACS Foresta Suceava", "Foresta Suceava",
+            "CS Ocna Mureș", "Ocna Mureș",
+            "CS Zlatna",
+            "Gloria Lunca Teuz Cermei", "Cermei",
+            "CS Real Bradu",
+            "CS Mioveni II", "CS Mioveni", "Mioveni",
+            "CSM Moinești",
+            "Gauss Bacău",
+            "CS Oșorhei",
+            "CS Luceafărul Oradea", "Luceafărul Oradea",
+            "Club Atletic Oradea", "CAO Oradea",
+            "CS Făurei",
+            "Sportul Chiscani",
+            "FC Precizia Săcele", "Precizia Săcele",
+            "ACS Kids Tâmpa Brașov", "Kids Tâmpa Brașov",
+            "ACS Daco-Getica București", "Daco-Getica",
+            "FCSB II", "FCSB",
+            "Venus București", "ASC Venus București",
+            "FC Petrolul Berca",
+            "Recolta Sălcioara",
+            "Montana Pătârlagele",
+            "Venus Independența",
+            "CSM Oltenița",
+            "ACS Progresul Ezeriș",
+            "Sticla Arieșul Turda", "Arieșul Turda",
+            "CFR II Cluj", "CFR Cluj", "CFR",
+            "CS Năvodari",
+            "CS Portul Constanța",
+            "CSO Ovidiu",
+            "FC Zagon",
+            "CS Avântul Valea Mărului",
+            "Victoria Tecuci",
+            "FC Bolintin Malu Spart",
+            "Pandurii Târgu Jiu", "Pandurii",
+            "CS Vulcan",
+            "Aurul Brad",
+            "CS Amara",
+            "CS Viitorul Axintele",
+            "CSM Fetești",
+            "CS Știința Miroslava", "Știința Miroslava",
+            "Progresul Cernica",
+            "CS Viitorul Domnești",
+            "FC Baia Mare",
+            "CS Drobeta",
+            "AFC Gaz Metan Târgu Mureș",
+            "CSM Târgu Mureș",
+            "CS Iernut",
+            "Vedița Colonești", "Vedița",
+            "FC Olt Scornicești", "Scornicești",
+            "Sportul Șimleu Silvaniei", "Șimleu Silvaniei",
+            "Unirea Tășnad",
+            "FC Inter Sibiu", "Inter Sibiu",
+            "LSS Voința Sibiu", "Voința Sibiu",
+            "Gaz Metan II Mediaș",
+            "FC Avrig",
+            "CS Măgura Cisnădie", "Cisnădie",
+            "FC Hermannstadt II",
+            "Bucovina Rădăuți",
+            "Rapid Buzescu",
+            "CSM Lugoj",
+            "CS Unirea Sânnicolau Mare", "Sânnicolau Mare",
+            "CS Nuova Mama Mia Becicherecu Mic", "Nuova Mama Mia",
+            "Millenium Giarmata",
+            "FC Delta Tulcea", "Delta Tulcea",
+            "AS Săgeata Stejaru", "Săgeata Stejaru",
+            "ACS Minerul Costești",
+            "FC Panciu",
+            "United Ploiești",
+            "Teleajenul Vălenii de Munte", "Vălenii de Munte",
+            "Petrolistul Boldești",
+            "ASCS Petrolul 95 Ploiești",
+            "Colțea Brașov",
+            "CS Triumf Bârca",
+            "Dorna Vatra Dornei", "Vatra Dornei",
+            "CSF CFR 1933 Timișoara",
+            "FC Farul Constanța",
+            "FC Universitatea Cluj", "Universitatea Cluj", "U Cluj",
+            "UTA Arad", "UTA",
+            "Corvinul Hunedoara", "Corvinul"
+        ];
 
-        const deviceButtons = document.querySelectorAll('.device-btn');
-        const tutorialDetails = document.getElementById('tutorialDetails');
-        const selectedDeviceLabel = document.getElementById('selectedDeviceLabel');
-        const deviceHint = document.getElementById('deviceHint');
-        const hideDetailsBtn = document.getElementById('hideDetailsBtn');
+        const TARI_ALIASURI = {
+            "romania": ["romania", "românia", "rou", "ro", "liga 1", "liga 2", "superliga", "cupa romaniei", "cupa româniei", ...ECHIPE_FOTBAL_ROMANESTI],
+            "anglia": ["anglia", "england", "eng", "uk", "premier league", "championship", "fa cup", "efl", "arsenal", "chelsea", "liverpool", "manchester city", "manchester united", "tottenham", "newcastle", "aston villa", "brighton", "everton", "west ham", "fulham", "bournemouth", "crystal palace", "nottingham forest", "sunderland", "wolves", "leicester", "leeds"],
+            "spania": ["spania", "spain", "esp", "la liga", "laliga", "copa del rey", "real madrid", "barcelona", "atletico madrid", "atlético madrid", "sevilla", "valencia", "villarreal", "real sociedad", "real betis", "athletic bilbao", "osasuna", "getafe", "celta vigo", "girona"],
+            "italia": ["italia", "italy", "ita", "serie a", "serie b", "coppa italia", "inter", "ac milan", "milan", "juventus", "napoli", "roma", "as roma", "lazio", "atalanta", "fiorentina", "bologna", "torino", "udinese", "genoa", "verona"],
+            "germania": ["germania", "germany", "ger", "bundesliga", "dfb pokal", "bayern munich", "bayern münchen", "borussia dortmund", "rb leipzig", "bayer leverkusen", "eintracht frankfurt", "stuttgart", "wolfsburg", "hoffenheim", "freiburg", "mainz", "augsburg"],
+            "franta": ["franta", "franța", "france", "fra", "ligue 1", "ligue 2", "coupe de france", "psg", "paris saint-germain", "marseille", "olympique marseille", "lyon", "olympique lyonnais", "monaco", "lille", "rennes", "lens", "nice", "lorient", "brest", "strasbourg", "toulouse", "nantes"]
+        };
 
-        const mobileOsSection = document.getElementById('mobileOsSection');
-        const pcGuideSection = document.getElementById('pcGuideSection');
-        const firestickDownloaderSection = document.getElementById('firestickDownloaderSection');
-        const featuredAppSection = document.getElementById('featuredAppSection');
-        const otherAppsSection = document.getElementById('otherAppsSection');
+        const SINONIME_CAUTARE = {
+            "fotbal": ["fotbal", "football", "soccer"],
+            "football": ["fotbal", "football", "soccer"],
+            "soccer": ["fotbal", "football", "soccer"],
+            "box": ["box", "boxing", "combat", "sporturi de contact"],
+            "mma": ["mma", "ufc", "combat", "sporturi de contact"],
+            "ufc": ["ufc", "mma", "combat", "sporturi de contact"],
+            "baschet": ["baschet", "basketball"],
+            "tenis": ["tenis", "tennis"],
+            "hochei": ["hochei", "hockey"],
+            "volei": ["volei", "volleyball"],
+            "ciclism": ["ciclism", "cycling"],
+            "motorsport": ["motorsport", "formula", "moto", "f1", "motogp"],
+            "vs": ["vs", "v", "@", "-"],
+            "hd": ["hd", "fhd", "4k", "uhd"]
+        };
 
-        const featuredAppTitle = document.getElementById('featuredAppTitle');
-        const featuredAppDesc = document.getElementById('featuredAppDesc');
-        const featuredAppLogo = document.getElementById('featuredAppLogo');
-        const featuredAppName = document.getElementById('featuredAppName');
-        const featuredAppSub = document.getElementById('featuredAppSub');
-        const step1Desc = document.getElementById('step1Desc');
-        const step2Title = document.getElementById('step2Title');
-        const step2Desc = document.getElementById('step2Desc');
-        const step2Codes = document.getElementById('step2Codes');
+        let toateEvenimentele = [];
+        let sportSelectat = "ALL";
+        let drawerDeschis = window.innerWidth >= 768;
+        let searchDebounceTimer = null;
 
-        const otherAppsGrid = document.getElementById('otherAppsGrid');
-        const cardDuplecast = document.getElementById('cardDuplecast');
-        const cardIbo = document.getElementById('cardIbo');
-        const cardSmarters = document.getElementById('cardSmarters');
-        const cardBob = document.getElementById('cardBob');
-        const cardSmartOne = document.getElementById('cardSmartOne');
-        const cardTiviMate = document.getElementById('cardTiviMate');
+        const sportsDrawer = document.getElementById("sportsDrawer");
+        const toggleDrawerBtn = document.getElementById("toggleDrawerBtn");
+        const drawerArrow = document.getElementById("drawerArrow");
 
-        const btnOsAndroid = document.getElementById('btnOsAndroid');
-        const btnOsIos = document.getElementById('btnOsIos');
-        const androidGuideCard = document.getElementById('androidGuideCard');
-        const iosGuideCard = document.getElementById('iosGuideCard');
+        const searchInput = document.getElementById("searchInput");
+        const clearSearch = document.getElementById("clearSearch");
+        const sportsSidebar = document.getElementById("sportsSidebar");
+        const resetSportBtn = document.getElementById("resetSportBtn");
+        const liveSection = document.getElementById("liveSection");
+        const liveContainer = document.getElementById("liveContainer");
+        const liveCount = document.getElementById("liveCount");
+        const upcomingSection = document.getElementById("upcomingSection");
+        const upcomingTitle = document.getElementById("upcomingTitle");
+        const upcomingContainer = document.getElementById("upcomingContainer");
+        const upcomingCount = document.getElementById("upcomingCount");
+        const emptyState = document.getElementById("emptyState");
+        const statusBar = document.getElementById("statusBar");
 
-        const smartersLogoUrl = 'https://smartersplayer.tv/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.81f25f9d.png&w=128&q=75';
-        const duplecastLogoUrl = 'https://duplecast.com/app/views/client/duplecast/images/duplecast_logo.png';
+        function syncToggleButtonPos() {
+            const drawerWidthPx = window.innerWidth >= 640 ? 288 : 256;
+            toggleDrawerBtn.style.left = drawerDeschis ? `${drawerWidthPx}px` : "0px";
+        }
 
-        function configureTvOrAndroidGuide(deviceName) {
-            const isFirestick = deviceName === 'Firestick';
-            const isAndroidTv = deviceName === 'Android TV / Box';
-            const useSmartersFirst = isFirestick || isAndroidTv;
+        function setDrawerState(open) {
+            drawerDeschis = open;
+            sportsDrawer.classList.remove("md:translate-x-0");
+            sportsDrawer.classList.toggle("-translate-x-full", !open);
+            sportsDrawer.classList.toggle("translate-x-0", open);
+            drawerArrow.classList.toggle("rotate-180", !open);
+            syncToggleButtonPos();
+        }
 
-            firestickDownloaderSection.classList.toggle('hidden', !isFirestick);
-            featuredAppSection.classList.remove('hidden');
-            otherAppsSection.classList.remove('hidden');
+        if (!drawerDeschis) {
+            drawerArrow.classList.add("rotate-180");
+        }
+        syncToggleButtonPos();
+        window.addEventListener("resize", syncToggleButtonPos);
 
-            if (useSmartersFirst) {
-                featuredAppTitle.innerHTML = 'Sugerăm aplicația <span class="text-green-400">Smarters IPTV</span>';
-                featuredAppDesc.textContent = `Este una dintre cele mai potrivite aplicații pentru ${deviceName}, cu organizare clară pe categorii, Live TV și VOD.`;
-                featuredAppLogo.src = smartersLogoUrl;
-                featuredAppLogo.alt = 'Smarters IPTV';
-                featuredAppName.innerHTML = 'Smarters <span class="text-green-400">IPTV</span>';
-                featuredAppSub.textContent = 'IPTV Player';
+        toggleDrawerBtn.addEventListener("click", () => setDrawerState(!drawerDeschis));
+        document.addEventListener("keydown", (e) => {
+            const isInputFocused = document.activeElement === searchInput ||
+                ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
 
-                step1Desc.innerHTML = isFirestick
-                    ? 'Deschizi aplicația <strong>Downloader</strong> (sau o cauți din funcția <strong>Caută / Search</strong>) și instalezi <strong>Smarters IPTV</strong>.'
-                    : 'Deschizi magazinul de aplicații de pe dispozitiv (Google Play) și instalezi <strong>Smarters IPTV</strong>.';
-                step2Title.textContent = 'Deschide Aplicația';
-                step2Desc.textContent = 'După ce deschizi Smarters IPTV, vei vedea datele/ecranul de conectare ale aplicației.';
-                step2Codes.innerHTML = `
-                    <div>• Datele afișate în aplicație</div>
-                    <div>• Le trimiți direct pe WhatsApp</div>
-                `;
-
-                cardDuplecast.classList.remove('hidden');
-                cardSmarters.classList.add('hidden');
-                otherAppsGrid.prepend(cardDuplecast);
-            } else {
-                featuredAppTitle.innerHTML = 'Sugerăm aplicația <span class="text-green-400">Duplecast</span>';
-                featuredAppDesc.textContent = 'Este una dintre cele mai rapide și stabile aplicații pentru Smart TV (Samsung, LG, Android). Meniu în limba română, fără blocaje și cu încărcare instantanee a canalelor.';
-                featuredAppLogo.src = duplecastLogoUrl;
-                featuredAppLogo.alt = 'Duplecast';
-                featuredAppName.innerHTML = 'Duple<span class="text-green-400">cast</span>';
-                featuredAppSub.textContent = 'IPTV Player';
-
-                step1Desc.innerHTML = 'Deschizi magazinul de aplicații de pe televizor (Samsung Apps, LG Content Store sau Google Play) și cauți <strong>Duplecast</strong>.';
-                step2Title.textContent = 'Apasă „Add Playlist”';
-                step2Desc.textContent = 'După ce deschizi aplicația, apasă pe ecran butonul Add Playlist. Vor apărea codurile unice ale televizorului tău.';
-                step2Codes.innerHTML = `
-                    <div>• Device ID</div>
-                    <div>• Device Key (sau MAC Address)</div>
-                `;
-
-                cardDuplecast.classList.add('hidden');
-                cardSmarters.classList.remove('hidden');
-                otherAppsGrid.insertBefore(cardSmarters, cardBob);
+            if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                searchInput.focus();
+                searchInput.select();
+                return;
             }
-        }
-
-        function selectMobileOs(os) {
-            btnOsAndroid.classList.toggle('active', os === 'android');
-            btnOsIos.classList.toggle('active', os === 'ios');
-
-            androidGuideCard.classList.toggle('hidden', os !== 'android');
-            iosGuideCard.classList.toggle('hidden', os !== 'ios');
-        }
-
-        function activateDevice(deviceName, options = {}) {
-            const matchingBtn = Array.from(deviceButtons).find(b => b.dataset.device === deviceName);
-            if (!matchingBtn) return;
-
-            const isMobile = deviceName === 'Mobil / Tabletă';
-            const isPc = deviceName === 'PC / Laptop';
-
-            deviceButtons.forEach(b => b.classList.remove('active'));
-            matchingBtn.classList.add('active');
-
-            selectedDeviceLabel.textContent = deviceName;
-
-            if (isMobile) {
-                mobileOsSection.classList.remove('hidden');
-                pcGuideSection.classList.add('hidden');
-                firestickDownloaderSection.classList.add('hidden');
-                featuredAppSection.classList.add('hidden');
-                otherAppsSection.classList.add('hidden');
-                deviceHint.innerHTML = `Ai ales <strong class="text-green-400">Mobil / Tabletă</strong>. Selectează <strong>Android</strong> sau <strong>Apple (iOS)</strong> mai jos.`;
-
-                if (options.os === 'ios' || options.os === 'android') {
-                    selectMobileOs(options.os);
+            if (e.key === "/" && !isInputFocused) {
+                e.preventDefault();
+                searchInput.focus();
+                return;
+            }
+            if (e.key === "Escape") {
+                if (document.activeElement === searchInput && searchInput.value) {
+                    searchInput.value = "";
+                    afiseazaEvenimente();
+                    return;
                 }
-            } else if (isPc) {
-                mobileOsSection.classList.add('hidden');
-                pcGuideSection.classList.remove('hidden');
-                firestickDownloaderSection.classList.add('hidden');
-                featuredAppSection.classList.add('hidden');
-                otherAppsSection.classList.add('hidden');
-                deviceHint.innerHTML = `Ai ales <strong class="text-green-400">PC / Laptop</strong>. Poți descărca <strong>Golden Player</strong> pentru Windows, poți lansa <strong>Web Player</strong> sau poți folosi <strong>Smarters IPTV</strong>.`;
-            } else {
-                mobileOsSection.classList.add('hidden');
-                pcGuideSection.classList.add('hidden');
-                configureTvOrAndroidGuide(deviceName);
-                deviceHint.innerHTML = deviceName === 'Firestick'
-                    ? `Se afișează ghidul pentru <strong class="text-green-400">Firestick</strong> (cu <strong>Downloader</strong> și <strong>Smarters IPTV</strong>).`
-                    : `Se afișează ghidul pentru <strong class="text-green-400">${deviceName}</strong>. Poți alege oricând alt dispozitiv.`;
+                if (drawerDeschis) setDrawerState(false);
             }
+        });
 
-            tutorialDetails.classList.remove('hidden');
+        const menuBtn = document.getElementById("mobileMenuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const menuIcon = document.getElementById("menuIcon");
+        menuBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.toggle("hidden");
+            menuIcon.classList.toggle("fa-bars", isHidden);
+            menuIcon.classList.toggle("fa-xmark", !isHidden);
+        });
+
+        function normalizeazaText(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9@]+/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
         }
 
-        btnOsAndroid.addEventListener('click', () => selectMobileOs('android'));
-        btnOsIos.addEventListener('click', () => selectMobileOs('ios'));
+        const ECHIPE_ROMANESTI_NORM = Array.from(new Set(
+            ECHIPE_FOTBAL_ROMANESTI.map(normalizeazaText).filter(Boolean)
+        ));
 
-        deviceButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                activateDevice(btn.dataset.device);
+        function contineTermenExact(text, normTerm) {
+            if (!normTerm) return false;
+            if (normTerm.length <= 3) {
+                const escaped = normTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i").test(text);
+            }
+            return text.includes(normTerm);
+        }
+
+        function esteEchipaRomanesca(ev) {
+            const fullText = normalizeazaText([
+                ev.meci || "",
+                Array.isArray(ev.teams) ? ev.teams.join(" ") : "",
+                ev.categorie || "",
+                ev.canal || "",
+                ev.sport || ""
+            ].join(" "));
+            if (!fullText) return false;
+            return ECHIPE_ROMANESTI_NORM.some(echipa => contineTermenExact(fullText, echipa));
+        }
+
+        function potrivesteTermenInText(text, term) {
+            if (!term) return true;
+            if (text.includes(term)) return true;
+
+            const sin = SINONIME_CAUTARE[term];
+            if (sin && sin.some(s => text.includes(normalizeazaText(s)))) {
+                return true;
+            }
+
+            for (const [taraKey, aliasuri] of Object.entries(TARI_ALIASURI)) {
+                const normAliases = aliasuri.map(a => normalizeazaText(a));
+                if (term === normalizeazaText(taraKey) || normAliases.includes(term)) {
+                    if (normAliases.some(alias => contineTermenExact(text, alias))) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function calculeazaRelevanta(ev, queryNorm, isRoTeam) {
+            if (!queryNorm) return 0;
+
+            const meciText = normalizeazaText(ev.meci || "");
+            const teamsText = normalizeazaText(Array.isArray(ev.teams) ? ev.teams.join(" ") : "");
+            const catText = normalizeazaText(ev.categorie || "");
+            const canalText = normalizeazaText(ev.canal || "");
+            const sportText = normalizeazaText(ev.sport || "");
+            const fullText = `${meciText} ${teamsText} ${catText} ${canalText} ${sportText}`.trim();
+
+            const phraseMatched = potrivesteTermenInText(fullText, queryNorm);
+            const tokens = queryNorm.split(" ").filter(Boolean);
+            const allTokensMatched = tokens.every(token => potrivesteTermenInText(fullText, token));
+
+            if (!phraseMatched && !allTokensMatched) return -1;
+
+            let score = 0;
+            if (meciText.includes(queryNorm) || teamsText.includes(queryNorm)) score += 100;
+            else if (phraseMatched) score += 60;
+
+            if (meciText.startsWith(queryNorm)) score += 30;
+            if (catText.includes(queryNorm)) score += 20;
+            if (canalText.includes(queryNorm)) score += 15;
+
+            for (const token of tokens) {
+                if (meciText.includes(token) || teamsText.includes(token)) score += 12;
+                else if (catText.includes(token)) score += 7;
+                else if (canalText.includes(token)) score += 5;
+                else if (potrivesteTermenInText(fullText, token)) score += 4;
+            }
+
+            if (isRoTeam) {
+                score += 150;
+            }
+
+            return score;
+        }
+
+        function mapEntry(item) {
+            if (!item || typeof item !== "object") return item;
+            return {
+                ...item,
+                meci: item.meci || item.title || item.name || "",
+                sport: item.sport_label || item.sport || "",
+                ora: item.ora || item.time_label || item.starts_at || item.programme_date || "",
+                categorie: item.categorie || item.category || item.provider_name || "",
+                canal: item.canal || item.name || item.channel_label || item.title || ""
+            };
+        }
+
+        function prioritateLiveSport(ev) {
+            const text = `${ev.sport || ""} ${ev.categorie || ""} ${ev.meci || ""}`.toLowerCase();
+            if (/\b(fotbal|football|soccer)\b/.test(text)) return 0;
+            if (/\b(handbal|handball)\b/.test(text)) return 1;
+            return 2;
+        }
+
+        function esteLive(ev) {
+            const flag = String(ev.live || ev.isLive || ev.status || "").toLowerCase();
+            const text = `${ev.meci || ""} ${ev.ora || ""} ${ev.canal || ""}`.toLowerCase();
+            return flag === "true" || flag === "live" || /\blive\b/.test(text);
+        }
+
+        function parseMinuteDinZi(oraStr) {
+            if (!oraStr) return 999999;
+            const match24 = String(oraStr).match(/\b(\d{1,2}):(\d{2})\b/);
+            if (match24) {
+                let h = parseInt(match24[1], 10);
+                const m = parseInt(match24[2], 10);
+                const isPM = /\bpm\b/i.test(oraStr);
+                const isAM = /\bam\b/i.test(oraStr);
+                if (isPM && h < 12) h += 12;
+                if (isAM && h === 12) h = 0;
+                return h * 60 + m;
+            }
+            return 999999;
+        }
+
+        function gasesteConfigSport(sportVal) {
+            const s = String(sportVal || "").toLowerCase();
+            for (const cfg of SPORTURI_CONFIG) {
+                if (cfg.key === "ALL") continue;
+                if (s.includes(cfg.key.toLowerCase()) || cfg.match.some(m => s.includes(m))) {
+                    return cfg;
+                }
+            }
+            return SPORTURI_CONFIG[SPORTURI_CONFIG.length - 1];
+        }
+
+        function potrivesteSport(ev, sportKey) {
+            if (sportKey === "ALL") return true;
+            const cfg = SPORTURI_CONFIG.find(c => c.key === sportKey);
+            const s = String(ev.sport || "").toLowerCase();
+            if (!cfg) return s.includes(sportKey.toLowerCase());
+            return s.includes(cfg.key.toLowerCase()) || cfg.match.some(m => s.includes(m));
+        }
+
+        function sincronizeazaFiltre() {
+            resetSportBtn.classList.toggle("hidden", sportSelectat === "ALL");
+
+            document.querySelectorAll(".quick-filter-btn").forEach(btn => {
+                const isMatch = btn.dataset.sport === sportSelectat;
+                btn.className = isMatch
+                    ? "quick-filter-btn bg-green-500 text-black font-bold px-3.5 py-1.5 rounded-full text-xs transition"
+                    : "quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition";
+            });
+
+            sportsSidebar.innerHTML = SPORTURI_CONFIG.map(cfg => {
+                const count = cfg.key === "ALL"
+                    ? toateEvenimentele.length
+                    : toateEvenimentele.filter(ev => potrivesteSport(ev, cfg.key)).length;
+
+                const activ = sportSelectat === cfg.key;
+                return `
+                    <button type="button" data-sport="${cfg.key}"
+                        class="sidebar-sport-btn w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs transition ${
+                            activ
+                                ? "bg-green-500 text-black font-extrabold"
+                                : "hover:bg-gray-800/80 text-gray-300 font-medium"
+                        }">
+                        <span class="flex items-center gap-2 truncate">
+                            <span class="text-sm leading-none">${cfg.emoji}</span>
+                            <span class="truncate">${cfg.label}</span>
+                        </span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded-full ${
+                            activ ? "bg-black/20 text-black font-bold" : "bg-gray-950 text-gray-400"
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".sidebar-sport-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    sportSelectat = btn.dataset.sport;
+                    sincronizeazaFiltre();
+                    afiseazaEvenimente();
+                    if (window.innerWidth < 1024) setDrawerState(false);
+                });
+            });
+        }
+
+        function copiazaCanal(text, btn) {
+            navigator.clipboard.writeText(text);
+            const original = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check text-green-400"></i> Copiat!';
+            setTimeout(() => { btn.innerHTML = original; }, 1800);
+        }
+
+        function cardHtml(ev, isLiveCard) {
+            const cfg = gasesteConfigSport(ev.sport);
+            const borderClass = isLiveCard
+                ? "border-red-500/50 bg-gradient-to-b from-red-950/20 to-gray-900/90"
+                : "border-gray-800 bg-gray-900/80 hover:border-green-500/40";
+
+            const badgeLive = isLiveCard
+                ? `<span class="inline-flex items-center gap-1.5 bg-red-600 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE
+                   </span>`
+                : "";
+
+            return `
+                <div class="border ${borderClass} rounded-2xl p-5 flex flex-col justify-between transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                ${badgeLive}
+                                <span class="inline-flex items-center gap-1 bg-green-950 border border-green-500/30 text-green-400 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                    <span>${cfg.emoji}</span>
+                                    <span>${ev.sport || cfg.label}</span>
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-gray-400 whitespace-nowrap">
+                                <i class="fa-regular fa-clock text-green-400 mr-1"></i>${ev.ora || "Programat"}
+                            </span>
+                        </div>
+
+                        <h3 class="text-base sm:text-lg font-extrabold text-white mb-3 leading-snug">
+                            ${ev.meci || "Eveniment sportiv"}
+                        </h3>
+                    </div>
+
+                    <div class="bg-gray-950 border border-gray-800 rounded-xl p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] uppercase tracking-wider text-gray-500 font-bold">Categorie în aplicație:</span>
+                            <span class="text-xs font-semibold text-amber-400">${ev.categorie || "General"}</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-1 border-t border-gray-800/80">
+                            <div class="text-xs font-mono text-green-300 break-all">
+                                <i class="fa-solid fa-tv text-green-500 mr-1.5"></i>${ev.canal || "Vezi lista"}
+                            </div>
+                            <button onclick="copiazaCanal('${String(ev.canal || "").replace(/'/g, "\\'")}', this)"
+                                    class="flex-shrink-0 bg-gray-800 hover:bg-gray-700 text-gray-200 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition">
+                                <i class="fa-regular fa-copy mr-1"></i>Copiază
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function afiseazaEvenimente() {
+            const rawQuery = searchInput.value.trim();
+            const queryNorm = normalizeazaText(rawQuery);
+            clearSearch.classList.toggle("hidden", rawQuery.length === 0);
+
+            const filtrate = [];
+            for (const ev of toateEvenimentele) {
+                if (!potrivesteSport(ev, sportSelectat)) continue;
+                const isRoTeam = esteEchipaRomanesca(ev);
+                const scor = calculeazaRelevanta(ev, queryNorm, isRoTeam);
+                if (scor < 0) continue;
+                filtrate.push({ ev, scor, isRoTeam });
+            }
+
+            const totalFiltrate = filtrate.length;
+            statusBar.textContent = rawQuery
+                ? `Afișate ${totalFiltrate} din ${toateEvenimentele.length} evenimente pentru „${rawQuery}”`
+                : `Afișate ${totalFiltrate} din ${toateEvenimentele.length} evenimente disponibile`;
+
+            if (totalFiltrate === 0) {
+                liveSection.classList.add("hidden");
+                upcomingSection.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            const liveItems = filtrate
+                .filter(item => esteLive(item.ev))
+                .sort((a, b) => {
+                    if (a.isRoTeam !== b.isRoTeam) return a.isRoTeam ? -1 : 1;
+                    if (queryNorm && b.scor !== a.scor) return b.scor - a.scor;
+                    return prioritateLiveSport(a.ev) - prioritateLiveSport(b.ev);
+                })
+                .map(item => item.ev);
+            const liveSet = new Set(liveItems);
+
+            const acum = new Date();
+            const minuteAcum = acum.getHours() * 60 + acum.getMinutes();
+
+            const viitoareItems = filtrate
+                .filter(item => !liveSet.has(item.ev))
+                .sort((a, b) => {
+                    if (a.isRoTeam !== b.isRoTeam) return a.isRoTeam ? -1 : 1;
+                    if (queryNorm && b.scor !== a.scor) return b.scor - a.scor;
+                    const minA = parseMinuteDinZi(a.ev.ora);
+                    const minB = parseMinuteDinZi(b.ev.ora);
+                    const diffA = minA >= minuteAcum ? minA - minuteAcum : minA + 1440 - minuteAcum;
+                    const diffB = minB >= minuteAcum ? minB - minuteAcum : minB + 1440 - minuteAcum;
+                    return diffA - diffB;
+                })
+                .map(item => item.ev);
+
+            if (liveItems.length > 0) {
+                liveSection.classList.remove("hidden");
+                liveCount.textContent = `(${liveItems.length})`;
+                liveContainer.innerHTML = liveItems.slice(0, 40).map(ev => cardHtml(ev, true)).join("");
+            } else {
+                liveSection.classList.add("hidden");
+            }
+
+            if (viitoareItems.length > 0) {
+                upcomingSection.classList.remove("hidden");
+                upcomingTitle.textContent = liveItems.length === 0
+                    ? "Niciun eveniment LIVE acum — Urmează în program"
+                    : "Urmează curând";
+                upcomingCount.textContent = `(${viitoareItems.length})`;
+                upcomingContainer.innerHTML = viitoareItems.slice(0, 80).map(ev => cardHtml(ev, false)).join("");
+            } else {
+                upcomingSection.classList.add("hidden");
+            }
+        }
+
+        async function incarcaDate() {
+            try {
+                const res = await fetch(WORKER_URL);
+                const data = await res.json();
+                const lista = Array.isArray(data)
+                    ? data
+                    : (data.entries || data.evenimente || data.events || []);
+                toateEvenimentele = lista.map(mapEntry);
+                sincronizeazaFiltre();
+                afiseazaEvenimente();
+            } catch (e) {
+                statusBar.textContent = "Eroare la încărcarea programului. Reîncearcă în câteva momente.";
+            }
+        }
+
+        document.querySelectorAll(".quick-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                sportSelectat = btn.dataset.sport;
+                sincronizeazaFiltre();
+                afiseazaEvenimente();
             });
         });
 
-        hideDetailsBtn.addEventListener('click', () => {
-            tutorialDetails.classList.add('hidden');
-            mobileOsSection.classList.add('hidden');
-            pcGuideSection.classList.add('hidden');
-            firestickDownloaderSection.classList.add('hidden');
-            androidGuideCard.classList.add('hidden');
-            iosGuideCard.classList.add('hidden');
-            btnOsAndroid.classList.remove('active');
-            btnOsIos.classList.remove('active');
-            deviceButtons.forEach(b => b.classList.remove('active'));
-            deviceHint.innerHTML = `Apasă pe un buton de mai sus (de exemplu <strong class="text-gray-300">Smart TV</strong>, <strong class="text-gray-300">Firestick</strong>, <strong class="text-gray-300">Android TV / Box</strong>, <strong class="text-gray-300">Mobil / Tabletă</strong> sau <strong class="text-gray-300">PC / Laptop</strong>) pentru a afișa instrucțiunile.`;
+        searchInput.addEventListener("input", () => {
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(afiseazaEvenimente, 120);
+        });
+        clearSearch.addEventListener("click", () => {
+            clearTimeout(searchDebounceTimer);
+            searchInput.value = "";
+            afiseazaEvenimente();
+            searchInput.focus();
+        });
+        resetSportBtn.addEventListener("click", () => {
+            sportSelectat = "ALL";
+            sincronizeazaFiltre();
+            afiseazaEvenimente();
         });
 
-        // Preselectează dispozitivul dacă este transmis în URL (ex. din index.html)
-        const urlParams = new URLSearchParams(window.location.search);
-        const deviceFromUrl = urlParams.get('device');
-        const osFromUrl = urlParams.get('os');
-        if (deviceFromUrl) {
-            activateDevice(deviceFromUrl, { os: osFromUrl });
-        }
+        incarcaDate();
     </script>
-
 </body>
 </html>
