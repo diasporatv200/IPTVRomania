@@ -11,6 +11,21 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+        @media (max-width: 767px) {
+            .event-card {
+                padding: 1.5rem !important;
+                margin-left: -0.5rem;
+                margin-right: -0.5rem;
+            }
+            .event-card h3 {
+                font-size: 1.125rem !important;
+                line-height: 1.45 !important;
+            }
+        }
         .glow-green {
             box-shadow: 0 0 25px rgba(34, 197, 94, 0.2);
         }
@@ -76,7 +91,7 @@
 
     <!-- Bară Laterală Fixă Lipită de Stânga (Ascunsă implicit pe mobil, vizibilă pe desktop) -->
     <aside id="sportsDrawer"
-           class="fixed left-0 top-20 bottom-0 z-40 w-64 sm:w-72 bg-[#0f1626] border-r border-gray-800 shadow-2xl transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-out flex flex-col">
+           class="fixed left-0 top-20 bottom-0 z-40 w-64 max-w-[85vw] sm:w-72 sm:max-w-none bg-[#0f1626] border-r border-gray-800 shadow-2xl transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-out flex flex-col">
 
         <!-- Antet Bară Sporturi -->
         <div class="px-3.5 py-2.5 border-b border-gray-800 flex items-center justify-between flex-shrink-0">
@@ -99,7 +114,7 @@
     <!-- Buton Slide Fixat în Partea de Stânga a Ecranului (rămâne pe loc la scroll sus/jos) -->
     <button id="toggleDrawerBtn" type="button"
             aria-label="Ascunde sau arată lista de sporturi"
-            class="fixed left-0 md:left-64 sm:md:left-72 top-24 z-50 w-9 h-10 bg-[#0f1626] hover:bg-gray-800 text-green-400 border border-l-0 border-gray-700 rounded-r-xl flex items-center justify-center shadow-lg transition-all duration-300 ease-out">
+            class="fixed left-0 md:left-64 sm:md:left-72 top-24 z-30 md:z-50 w-9 h-10 bg-[#0f1626] hover:bg-gray-800 text-green-400 border border-l-0 border-gray-700 rounded-r-xl flex items-center justify-center shadow-lg transition-all duration-300 ease-out">
         <i id="drawerArrow" class="fa-solid fa-angles-left text-xs transition-transform duration-300"></i>
     </button>
 
@@ -542,8 +557,14 @@
         const statusBar = document.getElementById("statusBar");
 
         function syncToggleButtonPos() {
-            const drawerWidthPx = window.innerWidth >= 640 ? 288 : 256;
-            toggleDrawerBtn.style.left = drawerDeschis ? `${drawerWidthPx}px` : "0px";
+            if (!drawerDeschis) {
+                toggleDrawerBtn.style.left = "0px";
+                return;
+            }
+            const drawerWidthPx = window.innerWidth < 768
+                ? Math.min(256, Math.round(window.innerWidth * 0.85))
+                : (window.innerWidth >= 640 ? 288 : 256);
+            toggleDrawerBtn.style.left = `${drawerWidthPx}px`;
         }
 
         function setDrawerState(open) {
@@ -812,7 +833,7 @@
                 : "";
 
             return `
-                <div class="border ${borderClass} rounded-2xl p-5 flex flex-col justify-between transition">
+                <div class="event-card border ${borderClass} rounded-2xl p-5 flex flex-col justify-between transition">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2.5">
                             <div class="flex items-center gap-2 flex-wrap">
