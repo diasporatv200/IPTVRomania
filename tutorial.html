@@ -923,12 +923,7 @@
                     : `Se afișează ghidul pentru <strong class="text-green-400">${deviceName}</strong>. Poți alege oricând alt dispozitiv.`;
             }
 
-            const wasHidden = tutorialDetails.classList.contains('hidden');
             tutorialDetails.classList.remove('hidden');
-
-            if (options.scroll || wasHidden) {
-                tutorialDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
         }
 
         btnOsAndroid.addEventListener('click', () => selectMobileOs('android'));
@@ -936,7 +931,7 @@
 
         deviceButtons.forEach(btn => {
             btn.addEventListener('click', () => {
-                activateDevice(btn.dataset.device, { scroll: true });
+                activateDevice(btn.dataset.device);
             });
         });
 
@@ -958,7 +953,7 @@
         const deviceFromUrl = urlParams.get('device');
         const osFromUrl = urlParams.get('os');
         if (deviceFromUrl) {
-            activateDevice(deviceFromUrl, { os: osFromUrl, scroll: true });
+            activateDevice(deviceFromUrl, { os: osFromUrl });
         }
     </script>
 
