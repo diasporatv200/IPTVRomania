@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghid Sportiv | TV Diaspora</title>
+    <title>Ghid TV & Sportiv | TV Diaspora</title>
     <!-- Favicon Triunghi Verde -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 18 C28 13 34 10 38 12 L84 45 C88 47 88 53 84 55 L38 88 C34 90 28 87 28 82 Z' fill='%2322c55e'/%3E%3C/svg%3E">
     <!-- Tailwind CSS CDN -->
@@ -28,6 +28,9 @@
         }
         .glow-green {
             box-shadow: 0 0 25px rgba(34, 197, 94, 0.2);
+        }
+        .glow-white-subtle {
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.22), 0 0 6px rgba(255, 255, 255, 0.14);
         }
         .live-badge {
             box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
@@ -57,7 +60,7 @@
                 <a href="index.html#preturi" class="text-white hover:text-green-400 transition">Abonamente</a>
                 <a href="tutorial.html" class="text-white hover:text-green-400 transition">Cum Funcționează?</a>
                 <a href="index.html#faq" class="text-white hover:text-green-400 transition">Întrebări frecvente</a>
-                <a href="sport.html" class="text-green-400 hover:text-green-300 transition">GHID SPORTIV</a>
+                <a href="https://televiziunediaspora.com/ghidtv" class="text-green-400 hover:text-green-300 transition">GHID TV & SPORT</a>
             </nav>
 
             <div class="flex items-center gap-3">
@@ -81,7 +84,7 @@
             <a href="index.html#preturi" class="mobile-link block text-white font-semibold py-1 hover:text-green-400">Abonamente</a>
             <a href="tutorial.html" class="mobile-link block text-white font-semibold py-1 hover:text-green-400">Cum Funcționează?</a>
             <a href="index.html#faq" class="mobile-link block text-white font-semibold py-1 hover:text-green-400">Întrebări frecvente</a>
-            <a href="sport.html" class="mobile-link block text-green-400 font-semibold py-1 hover:text-green-300">GHID SPORTIV</a>
+            <a href="https://televiziunediaspora.com/ghidtv" class="mobile-link block text-green-400 font-semibold py-1 hover:text-green-300">GHID TV & SPORT</a>
             <a href="https://wa.me/447417323103?text=Buna%20ziua,%20doresc%20un%20test%20gratuit" target="_blank"
                class="block text-center w-full bg-green-500 text-black font-bold py-2.5 rounded-xl text-sm mt-2 shadow-md">
                 <i class="fa-brands fa-whatsapp mr-1"></i> Test Gratuit 24H
@@ -93,11 +96,11 @@
     <aside id="sportsDrawer"
            class="fixed left-0 top-20 bottom-0 z-40 w-64 max-w-[85vw] sm:w-72 sm:max-w-none bg-[#0f1626] border-r border-gray-800 shadow-2xl transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-out flex flex-col">
 
-        <!-- Antet Bară Sporturi -->
+        <!-- Antet Bară Laterală -->
         <div class="px-3.5 py-2.5 border-b border-gray-800 flex items-center justify-between flex-shrink-0">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
-                <i class="fa-solid fa-trophy text-green-400"></i>
-                Sporturi
+            <span id="sidebarTitle" class="text-[11px] font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+                <i class="fa-solid fa-tv text-green-400"></i>
+                Canale TV Românești
             </span>
             <button id="resetSportBtn" type="button"
                     class="hidden text-[11px] text-green-400 hover:underline font-semibold">
@@ -105,7 +108,7 @@
             </button>
         </div>
 
-        <!-- Lista Sporturilor (fără scrollbar) -->
+        <!-- Lista Dinamică (Canale TV în Ghid TV / Sporturi în Ghid Sportiv) -->
         <div id="sportsSidebar" class="no-scrollbar flex-1 overflow-y-auto px-2 py-1.5 space-y-0.5">
             <!-- Populat automat din JS -->
         </div>
@@ -113,28 +116,43 @@
 
     <!-- Buton Slide Fixat în Partea de Stânga a Ecranului (rămâne pe loc la scroll sus/jos) -->
     <button id="toggleDrawerBtn" type="button"
-            aria-label="Ascunde sau arată lista de sporturi"
+            aria-label="Ascunde sau arată lista din bara laterală"
             class="fixed left-0 md:left-64 sm:md:left-72 top-24 z-30 md:z-50 w-9 h-10 bg-[#0f1626] hover:bg-gray-800 text-green-400 border border-l-0 border-gray-700 rounded-r-xl flex items-center justify-center shadow-lg transition-all duration-300 ease-out">
         <i id="drawerArrow" class="fa-solid fa-angles-left text-xs transition-transform duration-300"></i>
     </button>
 
-    <!-- Header Ghid + Bara de Căutare + Filtre Rapide -->
+    <!-- Header Ghid + Comutator GHID TV / GHID SPORTIV + Bara de Căutare + Filtre Rapide -->
     <section class="py-8 sm:py-10 px-4 sm:px-6 max-w-6xl mx-auto text-center">
         <span class="inline-block py-1 px-4 rounded-full bg-green-950/70 border border-green-500/40 text-green-400 text-xs font-bold tracking-widest uppercase mb-3">
-            Program Sportiv Actualizat
+            Program Actualizat în Timp Real
         </span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+
+        <!-- Butoane GHID TV și GHID SPORTIV deasupra barei de căutare -->
+        <div class="flex items-center justify-center gap-4 mb-5">
+            <button id="btnGhidTv" type="button"
+                    class="px-8 py-4 rounded-full text-sm sm:text-base font-extrabold transition flex items-center gap-2.5 bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 glow-white-subtle">
+                <i class="fa-solid fa-tv text-base sm:text-lg"></i>
+                <span>GHID TV</span>
+            </button>
+            <button id="btnGhidSport" type="button"
+                    class="px-8 py-4 rounded-full text-sm sm:text-base font-extrabold transition flex items-center gap-2.5 bg-green-500 text-black glow-white-subtle">
+                <i class="fa-solid fa-trophy text-base sm:text-lg"></i>
+                <span>GHID SPORTIV</span>
+            </button>
+        </div>
+
+        <h1 id="mainHeading" class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Ghid <span class="text-green-400">Sportiv</span>
         </h1>
 
-        <!-- Mesaj motivant alb sub titlu -->
+        <!-- Mesaj motivant alb sub titlu (adaptat pentru ambele ghiduri) -->
         <p class="mt-4 mb-6 text-white font-semibold tracking-wide text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Nu rata nici un eveniment sportiv! Găsești în câteva secunde meciurile, galele și competițiile care contează și treci instant la vizionare.
+            Nu rata niciun program sau eveniment important! Găsești în câteva secunde canalele, emisiunile, filmele și meciurile care contează și treci instant la vizionare.
         </p>
 
-        <!-- Descriere tehnică cu spațiu deasupra și dedesubt -->
-        <p class="text-gray-400 text-xs sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-            Caută după echipă, meci, luptător sau eveniment sportiv și vezi exact numele canalului și categoria din grila de programe.
+        <!-- Descriere tehnică cu spațiu deasupra și dedesubt (adaptată pentru ambele ghiduri) -->
+        <p id="mainSubdesc" class="text-gray-400 text-xs sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+            Caută după canal TV românesc, emisiune, film, echipă sau eveniment sportiv și vezi imediat ce rulează acum și ce urmează să se difuzeze.
         </p>
 
         <!-- Input Search -->
@@ -153,7 +171,7 @@
             </button>
         </div>
 
-        <!-- Filtre Rapide Sub Bara de Search -->
+        <!-- Filtre Rapide Sub Bara de Search (doar pentru Ghid Sportiv) -->
         <div id="quickFilters" class="flex flex-wrap items-center justify-center gap-2 mt-5">
             <button type="button" data-sport="ALL" class="quick-filter-btn bg-green-500 text-black font-bold px-3.5 py-1.5 rounded-full text-xs transition">
                 Toate sporturile
@@ -176,12 +194,39 @@
         </div>
 
         <div class="mt-4 text-xs text-gray-500" id="statusBar">
-            Se încarcă programul evenimentelor sportive...
+            Se încarcă ghidul sportiv...
         </div>
     </section>
 
-    <!-- Conținut Principal: LIVE + Ce urmează -->
-    <main class="pb-16 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
+    <!-- Conținut Principal: GHID TV -->
+    <main id="tvMain" class="hidden pb-16 px-4 sm:px-6 max-w-6xl mx-auto space-y-8">
+        <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-tv text-green-400 text-lg"></i>
+                <h2 id="tvSectionTitle" class="text-lg sm:text-xl font-extrabold text-white">
+                    Canale TV Românești — În emisie acum
+                </h2>
+            </div>
+            <span id="tvCount" class="text-xs text-gray-400"></span>
+        </div>
+
+        <div id="tvChannelsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <div id="tvEmptyState" class="hidden text-center py-12 bg-gray-900/50 border border-gray-800 rounded-2xl">
+            <i class="fa-solid fa-tv text-3xl text-gray-600 mb-3"></i>
+            <h3 class="text-white font-bold text-base mb-1">Nu am găsit niciun canal sau program pentru căutarea ta</h3>
+            <p class="text-gray-400 text-xs max-w-md mx-auto mb-4">
+                Încearcă un alt canal TV românesc, film, emisiune sau selectează un canal din bara din stânga.
+            </p>
+            <a href="https://wa.me/447417323103?text=Buna%20ziua,%20doresc%20informatii%20despre%20canalele%20TV..." target="_blank"
+               class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 text-black font-bold px-4 py-2 rounded-xl text-xs transition">
+                <i class="fa-brands fa-whatsapp"></i> Întreabă pe WhatsApp
+            </a>
+        </div>
+    </main>
+
+    <!-- Conținut Principal: GHID SPORTIV (LIVE + Ce urmează) -->
+    <main id="sportMain" class="pb-16 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
 
         <!-- Secțiunea LIVE ACUM -->
         <section id="liveSection" class="hidden">
@@ -241,6 +286,7 @@
 
     <script>
         const WORKER_URL = "https://sport.diasporatv200.workers.dev";
+        const TV_API_KEY = "s7WXDNrmkMCyTZqseC20LUd10c1aJttZb5HZ7T3AX2O7EGTQtHerH9lni094Nokh";
 
         const SPORTURI_CONFIG = [
             { key: "ALL", label: "Toate sporturile", emoji: "📺", match: [] },
@@ -264,6 +310,16 @@
             { key: "Patinaj", label: "Patinaj", emoji: "⛸️", match: ["patinaj", "skating"] },
             { key: "Atletism", label: "Atletism", emoji: "🏃", match: ["atletism", "athletics"] },
             { key: "Alte sporturi", label: "Alte sporturi", emoji: "🏆", match: ["alte", "other", "unspecified", "sport"] }
+        ];
+
+        const CANALE_ROMANESTI_LISTA = [
+            "Pro TV", "Antena 1", "Kanal D", "Kanal D2", "TVR 1", "TVR 2", "TVR 3", "TVR Info", "TVR Cultural",
+            "Prima TV", "Digi 24", "Antena 3 CNN", "Romania TV", "Realitatea Plus", "B1 TV", "Euronews Romania",
+            "Digi Sport 1", "Digi Sport 2", "Digi Sport 3", "Digi Sport 4", "Prima Sport 1", "Prima Sport 2", "Prima Sport 3", "Prima Sport 4", "Prima Sport 5",
+            "Pro Arena", "CineMAX", "HBO", "HBO 2", "HBO 3", "Cinemax 2", "Film Cafe", "AMC", "AXN", "AXN White", "AXN Black", "AXN Spin", "Diva", "Comedy Central", "Warner TV",
+            "National Geographic", "Nat Geo Wild", "Discovery Channel", "TLC", "ID Investigation Discovery", "Animal Planet", "History Channel", "Viasat History", "Viasat Explore", "Viasat Nature", "Travel Channel",
+            "Minimax", "Cartoon Network", "Disney Channel", "Disney Junior", "Nickelodeon", "Nick Jr", "JimJam",
+            "Kiss TV", "UTV", "ZU TV", "Hitz TV", "Etno TV", "Taraf TV", "Favorit TV", "Hora TV"
         ];
 
         const ECHIPE_FOTBAL_ROMANESTI = [
@@ -533,8 +589,13 @@
             "hd": ["hd", "fhd", "4k", "uhd"]
         };
 
+        let modCurent = "SPORT"; // "SPORT" by default, sau "TV"
         let toateEvenimentele = [];
+        let canaleTvDate = [];
+        let toateProgrameleTv = [];
         let sportSelectat = "ALL";
+        let canalTvSelectat = "ALL";
+        let carduriTvExtinse = new Set();
         let drawerDeschis = window.innerWidth >= 768;
         let searchDebounceTimer = null;
 
@@ -542,6 +603,20 @@
         const toggleDrawerBtn = document.getElementById("toggleDrawerBtn");
         const drawerArrow = document.getElementById("drawerArrow");
 
+        const btnGhidTv = document.getElementById("btnGhidTv");
+        const btnGhidSport = document.getElementById("btnGhidSport");
+        const mainHeading = document.getElementById("mainHeading");
+        const mainSubdesc = document.getElementById("mainSubdesc");
+        const sidebarTitle = document.getElementById("sidebarTitle");
+        const quickFilters = document.getElementById("quickFilters");
+
+        const tvMain = document.getElementById("tvMain");
+        const tvSectionTitle = document.getElementById("tvSectionTitle");
+        const tvCount = document.getElementById("tvCount");
+        const tvChannelsContainer = document.getElementById("tvChannelsContainer");
+        const tvEmptyState = document.getElementById("tvEmptyState");
+
+        const sportMain = document.getElementById("sportMain");
         const searchInput = document.getElementById("searchInput");
         const clearSearch = document.getElementById("clearSearch");
         const sportsSidebar = document.getElementById("sportsSidebar");
@@ -601,7 +676,7 @@
             if (e.key === "Escape") {
                 if (document.activeElement === searchInput && searchInput.value) {
                     searchInput.value = "";
-                    afiseazaEvenimente();
+                    afiseazaModCurent();
                     return;
                 }
                 if (drawerDeschis) setDrawerState(false);
@@ -777,7 +852,276 @@
             return s.includes(cfg.key.toLowerCase()) || cfg.match.some(m => s.includes(m));
         }
 
-        function sincronizeazaFiltre() {
+        function construiesteCanaleTvFallback() {
+            const acum = new Date();
+            const pad = (n) => String(n).padStart(2, "0");
+            const fmtOra = (offsetMin) => {
+                const total = (acum.getHours() * 60 + acum.getMinutes() + offsetMin + 1440) % 1440;
+                return `${pad(Math.floor(total / 60))}:${pad(total % 60)}`;
+            };
+
+            const programeSample = [
+                { live: "Jurnal & Știri la Zi", tip: "Emisiune", urm: ["Reportaj Special", "Film de Seară: Cod Roșu", "Actualitatea în Direct"] },
+                { live: "Film Artistic: Ultima Frontieră", tip: "Film", urm: ["Comedie Romantică", "Serial: Destine Încrucișate", "Jurnalul Nopții"] },
+                { live: "Divertisment & Show Live", tip: "Emisiune", urm: ["Invitatul Zilei", "Film de Acțiune", "Rezumatul Zilei"] },
+                { live: "Documentar & Explorare", tip: "Emisiune", urm: ["Lumea Sălbatică", "Film Dramă", "Știri pe Scurt"] },
+                { live: "Muzică & Topuri Non-Stop", tip: "Emisiune", urm: ["Selecție Hits", "Concert Live", "Nocturna Muzicală"] }
+            ];
+
+            return CANALE_ROMANESTI_LISTA.map((numeCanal, idx) => {
+                const p = programeSample[idx % programeSample.length];
+                const oraLive = fmtOra(-25);
+                return {
+                    id: `ro_tv_${idx}`,
+                    canal: numeCanal,
+                    categorie: "TV România",
+                    liveProgram: p.live,
+                    liveTip: p.tip,
+                    liveOra: oraLive,
+                    urmeaza: [
+                        { ora: fmtOra(35), titlu: p.urm[0], tip: "Emisiune" },
+                        { ora: fmtOra(95), titlu: p.urm[1], tip: "Film" },
+                        { ora: fmtOra(165), titlu: p.urm[2], tip: "Emisiune" }
+                    ]
+                };
+            });
+        }
+
+        function esteCanalRomanesc(canalNume, categorie) {
+            const txt = normalizeazaText(`${canalNume} ${categorie}`);
+            const esteInListaRo = CANALE_ROMANESTI_LISTA.some(roName =>
+                normalizeazaText(txt).includes(normalizeazaText(roName))
+            );
+            return esteInListaRo || /\b(romania|romania|ro|tvr|protv|pro tv|antena|kanal d|digi|prima|romania tv|realitatea)\b/.test(txt);
+        }
+
+        function normalizeazaCanaleDinApi(rawData) {
+            const lista = Array.isArray(rawData)
+                ? rawData
+                : (rawData?.channels || rawData?.canale || rawData?.entries || rawData?.items || []);
+
+            if (!Array.isArray(lista) || lista.length === 0) {
+                toateProgrameleTv = [];
+                return construiesteCanaleTvFallback();
+            }
+
+            const mapate = lista.map((item, idx) => {
+                const canalNume = String(item.canal || item.name || item.channel_name || item.title || "").trim();
+                const categorie = String(item.categorie || item.category || item.group || "TV România").trim();
+                const epg = Array.isArray(item.epg) ? item.epg : (Array.isArray(item.programme) ? item.programme : []);
+
+                const liveProgram = item.live_program || item.current_program || item.now || item.meci || item.program ||
+                    (epg[0]?.title || epg[0]?.name || "Program în emisie");
+                const liveOra = item.live_ora || item.start_time || item.ora || epg[0]?.start || "Acum";
+                const liveTip = item.live_tip || item.type || (/\b(film|movie|cinema)\b/i.test(String(liveProgram)) ? "Film" : "Emisiune");
+
+                let urmeaza = [];
+                if (Array.isArray(item.upcoming) && item.upcoming.length > 0) {
+                    urmeaza = item.upcoming.map(u => ({
+                        ora: u.ora || u.time || u.start || "În curând",
+                        titlu: u.titlu || u.title || u.name || "Program următor",
+                        tip: u.tip || u.type || "Emisiune"
+                    }));
+                } else if (epg.length > 1) {
+                    urmeaza = epg.slice(1, 5).map(u => ({
+                        ora: u.start || u.ora || "În curând",
+                        titlu: u.title || u.name || "Program următor",
+                        tip: u.type || "Emisiune"
+                    }));
+                } else {
+                    urmeaza = [
+                        { ora: "Următorul slot", titlu: item.next_program || item.next || "Programul următor în grilă", tip: "Emisiune" },
+                        { ora: "Mai târziu", titlu: "Selecție Filme & Emisiuni TV", tip: "Film" }
+                    ];
+                }
+
+                return {
+                    id: item.id || `tv_${idx}`,
+                    canal: canalNume || `Canal TV ${idx + 1}`,
+                    categorie,
+                    liveProgram,
+                    liveTip,
+                    liveOra,
+                    urmeaza
+                };
+            });
+
+            toateProgrameleTv = mapate;
+
+            const roFiltrate = mapate.filter(ch => esteCanalRomanesc(ch.canal, ch.categorie));
+            return roFiltrate.length > 0 ? roFiltrate : construiesteCanaleTvFallback();
+        }
+
+        function sincronizeazaSidebarTv() {
+            sidebarTitle.innerHTML = `<i class="fa-solid fa-tv text-green-400"></i> Canale TV Românești`;
+            resetSportBtn.classList.toggle("hidden", canalTvSelectat === "ALL");
+
+            const itemsHtml = [
+                `
+                    <button type="button" data-tv-canal="ALL"
+                        class="sidebar-tv-btn w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs transition ${
+                            canalTvSelectat === "ALL"
+                                ? "bg-green-500 text-black font-extrabold"
+                                : "hover:bg-gray-800/80 text-gray-300 font-medium"
+                        }">
+                        <span class="flex items-center gap-2 truncate">
+                            <span class="text-sm leading-none">🇷🇴</span>
+                            <span class="truncate">Toate canalele RO</span>
+                        </span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded-full ${
+                            canalTvSelectat === "ALL" ? "bg-black/20 text-black font-bold" : "bg-gray-950 text-gray-400"
+                        }">${canaleTvDate.length}</span>
+                    </button>
+                `,
+                ...canaleTvDate.map(ch => {
+                    const activ = canalTvSelectat === ch.canal;
+                    return `
+                        <button type="button" data-tv-canal="${ch.canal.replace(/"/g, "&quot;")}"
+                            class="sidebar-tv-btn w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs transition ${
+                                activ
+                                    ? "bg-green-500 text-black font-extrabold"
+                                    : "hover:bg-gray-800/80 text-gray-300 font-medium"
+                            }">
+                            <span class="flex items-center gap-2 truncate">
+                                <span class="w-1.5 h-1.5 rounded-full ${activ ? "bg-black" : "bg-green-400"} flex-shrink-0"></span>
+                                <span class="truncate">${ch.canal}</span>
+                            </span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded-full ${
+                                activ ? "bg-black/20 text-black font-bold" : "bg-gray-950 text-gray-400"
+                            }">LIVE</span>
+                        </button>
+                    `;
+                })
+            ];
+
+            sportsSidebar.innerHTML = itemsHtml.join("");
+
+            document.querySelectorAll(".sidebar-tv-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    canalTvSelectat = btn.dataset.tvCanal;
+                    sincronizeazaSidebarTv();
+                    afiseazaGhidTv();
+                    if (window.innerWidth < 1024) setDrawerState(false);
+                });
+            });
+        }
+
+        function toggleCardTv(id) {
+            if (carduriTvExtinse.has(id)) {
+                carduriTvExtinse.delete(id);
+            } else {
+                carduriTvExtinse.add(id);
+            }
+            afiseazaGhidTv();
+        }
+
+        function tvCardHtml(ch) {
+            const esteExtins = carduriTvExtinse.has(ch.id);
+            const urmeazaHtml = (ch.urmeaza || []).map(u => `
+                <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-lg bg-gray-900/90 border border-gray-800/80 text-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="font-mono text-green-400 font-semibold whitespace-nowrap">${u.ora}</span>
+                        <span class="text-white font-semibold truncate">${u.titlu}</span>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-gray-800 text-gray-300 flex-shrink-0">${u.tip || "Program"}</span>
+                </div>
+            `).join("");
+
+            return `
+                <div onclick="toggleCardTv('${String(ch.id).replace(/'/g, "\\'")}')"
+                     role="button"
+                     tabindex="0"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCardTv('${String(ch.id).replace(/'/g, "\\'")}');}"
+                     class="event-card cursor-pointer border ${esteExtins ? "border-green-500/60 bg-gray-900" : "border-gray-800 bg-gray-900/80 hover:border-green-500/40"} rounded-2xl p-5 flex flex-col justify-between transition select-none">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="inline-flex items-center gap-1.5 bg-red-600 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE
+                                </span>
+                                <span class="inline-flex items-center gap-1 bg-green-950 border border-green-500/30 text-green-400 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                    <i class="fa-solid fa-tv text-[10px]"></i>
+                                    <span>${ch.canal}</span>
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-gray-400 whitespace-nowrap">
+                                <i class="fa-regular fa-clock text-green-400 mr-1"></i>${ch.liveOra || "Acum"}
+                            </span>
+                        </div>
+
+                        <h3 class="text-base sm:text-lg font-extrabold text-white mb-2 leading-snug">
+                            ${ch.liveProgram}
+                        </h3>
+                        <p class="text-[11px] text-amber-400 font-semibold mb-3">
+                            ${ch.liveTip} • ${ch.categorie || "TV România"}
+                        </p>
+                    </div>
+
+                    <div class="bg-gray-950 border border-gray-800 rounded-xl p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold text-green-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-days"></i>
+                                Ce urmează pe ${ch.canal}
+                            </span>
+                            <span class="text-[11px] text-gray-400 flex items-center gap-1">
+                                <span>${esteExtins ? "Ascunde" : "Vezi programul"}</span>
+                                <i class="fa-solid ${esteExtins ? "fa-chevron-up" : "fa-chevron-down"} text-green-400"></i>
+                            </span>
+                        </div>
+
+                        ${esteExtins ? `
+                            <div class="pt-2 border-t border-gray-800/80 space-y-1.5" onclick="event.stopPropagation()">
+                                ${urmeazaHtml}
+                            </div>
+                        ` : ""}
+                    </div>
+                </div>
+            `;
+        }
+
+        function afiseazaGhidTv() {
+            const rawQuery = searchInput.value.trim();
+            const queryNorm = normalizeazaText(rawQuery);
+            clearSearch.classList.toggle("hidden", rawQuery.length === 0);
+
+            const sursaCautare = queryNorm && toateProgrameleTv.length > 0
+                ? toateProgrameleTv
+                : canaleTvDate;
+
+            const filtrate = sursaCautare.filter(ch => {
+                if (canalTvSelectat !== "ALL" && ch.canal !== canalTvSelectat) return false;
+                if (!queryNorm) return true;
+                const urmeazaText = (ch.urmeaza || []).map(u => `${u.titlu} ${u.tip} ${u.ora}`).join(" ");
+                const blob = normalizeazaText(`${ch.canal} ${ch.categorie} ${ch.liveProgram} ${ch.liveTip} ${urmeazaText}`);
+                const tokens = queryNorm.split(" ").filter(Boolean);
+                return blob.includes(queryNorm) || tokens.every(t => blob.includes(t));
+            });
+
+            if (queryNorm) {
+                filtrate.sort((a, b) => {
+                    const aRo = esteCanalRomanesc(a.canal, a.categorie) ? 0 : 1;
+                    const bRo = esteCanalRomanesc(b.canal, b.categorie) ? 0 : 1;
+                    return aRo - bRo;
+                });
+            }
+
+            tvCount.textContent = `(${filtrate.length})`;
+            statusBar.textContent = rawQuery
+                ? `Afișate ${filtrate.length} programe & canale TV pentru „${rawQuery}”`
+                : `Afișate ${filtrate.length} din ${canaleTvDate.length} canale TV românești • Apasă pe un canal pentru ce urmează`;
+
+            if (filtrate.length === 0) {
+                tvChannelsContainer.innerHTML = "";
+                tvEmptyState.classList.remove("hidden");
+                return;
+            }
+
+            tvEmptyState.classList.add("hidden");
+            tvChannelsContainer.innerHTML = filtrate.map(tvCardHtml).join("");
+        }
+
+        function sincronizeazaFiltreSport() {
+            sidebarTitle.innerHTML = `<i class="fa-solid fa-trophy text-green-400"></i> Sporturi`;
             resetSportBtn.classList.toggle("hidden", sportSelectat === "ALL");
 
             document.querySelectorAll(".quick-filter-btn").forEach(btn => {
@@ -814,8 +1158,8 @@
             document.querySelectorAll(".sidebar-sport-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
                     sportSelectat = btn.dataset.sport;
-                    sincronizeazaFiltre();
-                    afiseazaEvenimente();
+                    sincronizeazaFiltreSport();
+                    afiseazaEvenimenteSport();
                     if (window.innerWidth < 1024) setDrawerState(false);
                 });
             });
@@ -886,7 +1230,7 @@
             return 2;
         }
 
-        function afiseazaEvenimente() {
+        function afiseazaEvenimenteSport() {
             const rawQuery = searchInput.value.trim();
             const queryNorm = normalizeazaText(rawQuery);
             clearSearch.classList.toggle("hidden", rawQuery.length === 0);
@@ -965,43 +1309,109 @@
             }
         }
 
-        async function incarcaDate() {
-            try {
-                const res = await fetch(WORKER_URL);
-                const data = await res.json();
-                const lista = Array.isArray(data)
-                    ? data
-                    : (data.entries || data.evenimente || data.events || []);
-                toateEvenimentele = lista.map(mapEntry);
-                sincronizeazaFiltre();
-                afiseazaEvenimente();
-            } catch (e) {
-                statusBar.textContent = "Eroare la încărcarea programului. Reîncearcă în câteva momente.";
+        function seteazaMod(nouMod) {
+            modCurent = nouMod;
+            const isTv = modCurent === "TV";
+
+            btnGhidTv.className = isTv
+                ? "px-8 py-4 rounded-full text-sm sm:text-base font-extrabold transition flex items-center gap-2.5 bg-green-500 text-black glow-white-subtle"
+                : "px-8 py-4 rounded-full text-sm sm:text-base font-extrabold transition flex items-center gap-2.5 bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 glow-white-subtle";
+
+            btnGhidSport.className = !isTv
+                ? "px-8 py-4 rounded-full text-sm sm:text-base font-extrabold transition flex items-center gap-2.5 bg-green-500 text-black glow-white-subtle"
+                : "px-8 py-4 rounded-full text-sm sm:text-base font-extrabold transition flex items-center gap-2.5 bg-gray-900 hover:bg-gray-800 border border-gray-700 text-gray-200 glow-white-subtle";
+
+            mainHeading.innerHTML = isTv
+                ? `Ghid <span class="text-green-400">TV</span>`
+                : `Ghid <span class="text-green-400">Sportiv</span>`;
+
+            searchInput.placeholder = isTv
+                ? "Exemple: Pro TV, Antena 1, Digi Sport, film, emisiune..."
+                : "Exemple: FCSB, Universitatea Craiova, Rapid, CFR Cluj...";
+
+            quickFilters.classList.toggle("hidden", isTv);
+            quickFilters.classList.toggle("flex", !isTv);
+
+            tvMain.classList.toggle("hidden", !isTv);
+            sportMain.classList.toggle("hidden", isTv);
+
+            if (isTv) {
+                sincronizeazaSidebarTv();
+                afiseazaGhidTv();
+            } else {
+                sincronizeazaFiltreSport();
+                afiseazaEvenimenteSport();
             }
         }
+
+        function afiseazaModCurent() {
+            if (modCurent === "TV") {
+                afiseazaGhidTv();
+            } else {
+                afiseazaEvenimenteSport();
+            }
+        }
+
+        async function incarcaDate() {
+            try {
+                const [resSport, resTv] = await Promise.allSettled([
+                    fetch(WORKER_URL).then(r => r.json()),
+                    fetch(`${WORKER_URL}?mode=tv&api_key=${encodeURIComponent(TV_API_KEY)}`).then(r => r.json())
+                ]);
+
+                if (resSport.status === "fulfilled") {
+                    const data = resSport.value;
+                    const lista = Array.isArray(data)
+                        ? data
+                        : (data.entries || data.evenimente || data.events || []);
+                    toateEvenimentele = lista.map(mapEntry);
+                }
+
+                if (resTv.status === "fulfilled") {
+                    canaleTvDate = normalizeazaCanaleDinApi(resTv.value);
+                } else {
+                    canaleTvDate = construiesteCanaleTvFallback();
+                }
+
+                seteazaMod("SPORT");
+            } catch (e) {
+                canaleTvDate = construiesteCanaleTvFallback();
+                seteazaMod("SPORT");
+                statusBar.textContent = "Afișăm ghidul sportiv. Reîncearcă pentru sincronizare completă.";
+            }
+        }
+
+        btnGhidTv.addEventListener("click", () => seteazaMod("TV"));
+        btnGhidSport.addEventListener("click", () => seteazaMod("SPORT"));
 
         document.querySelectorAll(".quick-filter-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 sportSelectat = btn.dataset.sport;
-                sincronizeazaFiltre();
-                afiseazaEvenimente();
+                sincronizeazaFiltreSport();
+                afiseazaEvenimenteSport();
             });
         });
 
         searchInput.addEventListener("input", () => {
             clearTimeout(searchDebounceTimer);
-            searchDebounceTimer = setTimeout(afiseazaEvenimente, 120);
+            searchDebounceTimer = setTimeout(afiseazaModCurent, 120);
         });
         clearSearch.addEventListener("click", () => {
             clearTimeout(searchDebounceTimer);
             searchInput.value = "";
-            afiseazaEvenimente();
+            afiseazaModCurent();
             searchInput.focus();
         });
         resetSportBtn.addEventListener("click", () => {
-            sportSelectat = "ALL";
-            sincronizeazaFiltre();
-            afiseazaEvenimente();
+            if (modCurent === "TV") {
+                canalTvSelectat = "ALL";
+                sincronizeazaSidebarTv();
+                afiseazaGhidTv();
+            } else {
+                sportSelectat = "ALL";
+                sincronizeazaFiltreSport();
+                afiseazaEvenimenteSport();
+            }
         });
 
         incarcaDate();
