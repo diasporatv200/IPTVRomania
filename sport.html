@@ -130,7 +130,7 @@
                 type="text"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="Exemple: Manchester City, Romania, UFC 335, Premier League..."
+                placeholder="Exemple: FCSB, Universitatea Craiova, Rapid, CFR Cluj..."
                 class="w-full bg-gray-900 border-2 border-gray-800 focus:border-green-500 rounded-2xl py-4 pl-12 pr-12 text-white placeholder-gray-500 text-sm sm:text-base outline-none transition glow-green"
             />
             <button id="clearSearch" type="button" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-sm" aria-label="Șterge căutarea">
@@ -227,7 +227,6 @@
     <script>
         const WORKER_URL = "https://sport.diasporatv200.workers.dev";
 
-        // Toate sporturile prezente pe GoldenEvents + emoticon + denumire în română
         const SPORTURI_CONFIG = [
             { key: "ALL", label: "Toate sporturile", emoji: "📺", match: [] },
             { key: "Fotbal", label: "Fotbal", emoji: "⚽", match: ["fotbal", "football", "soccer"] },
@@ -252,8 +251,249 @@
             { key: "Alte sporturi", label: "Alte sporturi", emoji: "🏆", match: ["alte", "other", "unspecified", "sport"] }
         ];
 
+        const ECHIPE_FOTBAL_ROMANESTI = [
+            "FC Unirea Urziceni", "Unirea Urziceni",
+            "Politehnica Iași", "Poli Iași",
+            "Concordia Chiajna",
+            "Știința Poli Timișoara", "Poli Timișoara",
+            "Bihor Oradea", "FC Bihor",
+            "CSM Cetatea Suceava", "Cetatea Suceava",
+            "AFC Unirea Slobozia", "Unirea Slobozia",
+            "CSM Reșița",
+            "CS Afumați",
+            "Metaloglobus București", "Metaloglobus",
+            "FC ASA Târgu Mureș", "ASA Târgu Mureș",
+            "SCM Râmnicu Vâlcea", "Râmnicu Vâlcea",
+            "FC Hermannstadt", "Hermannstadt",
+            "1599 Șelimbăr", "CSC 1599 Șelimbăr", "Șelimbăr",
+            "CSM Slatina",
+            "Unirea Ungheni",
+            "AFC Metalul Buzău", "Metalul Buzău",
+            "CSA Steaua București", "CSA Steaua", "Steaua București",
+            "Gloria Bistrița",
+            "SC Popești-Leordeni", "Popești-Leordeni",
+            "Dinamo București", "FC Dinamo",
+            "CSC Dumbrăvița", "Dumbrăvița",
+            "CSL Ștefăneștii de Jos", "Ștefăneștii de Jos",
+            "Chindia Târgoviște", "Chindia",
+            "FC Bacău",
+            "Viitorul Cluj",
+            "Gloria Băneasa",
+            "CS Lotru Brezoi", "Lotru Brezoi",
+            "ACS Omega Sport București", "Omega Sport București",
+            "MSE Târgu Mureș",
+            "Flacăra Horezu",
+            "CS Gheorgheni", "Gheorgheni",
+            "CIL Blaj",
+            "CS Sporting Juniorul Vaslui", "Sporting Juniorul Vaslui",
+            "FC Voluntari II", "FC Voluntari", "Voluntari",
+            "Axiopolis Cernavodă", "Axiopolis",
+            "Progresul Spartac",
+            "ACS Mediaș 2022", "Mediaș 2022", "Gaz Metan Mediaș",
+            "Șomuz Fălticeni", "Șomuz",
+            "Astra II Giurgiu", "Astra Giurgiu",
+            "FK Csíkszereda II", "FK Csíkszereda", "Csikszereda",
+            "Sănătatea Darabani",
+            "Odorheiu Secuiesc",
+            "KSE Târgu Secuiesc", "Târgu Secuiesc",
+            "Viitorul Darabani",
+            "Crișul Chișineu-Criș", "Chișineu-Criș",
+            "Gloria Ultra",
+            "Știința Poli Timișoara II",
+            "ACS Viitorul II Târgu Jiu", "Viitorul Târgu Jiu",
+            "Șoimii Lipova",
+            "Avântul Reghin",
+            "Unirea Braniștea",
+            "CSO Filiași", "Filiași",
+            "Unirea Alba Iulia",
+            "Sporting Liești",
+            "Unirea Bascov",
+            "CSM Adjud",
+            "Progresul Fundulea",
+            "ACS Voința Limpeziș", "Voința Limpeziș",
+            "ACS Bradu Borca", "Bradu Borca",
+            "CSC Ghiroda și Giarmata Vii", "Ghiroda",
+            "CSC Peciu Nou", "Peciu Nou",
+            "ACS Diosig", "Diosig",
+            "Vulturul Mintiu Gherlii", "Mintiu Gherlii",
+            "Șoimii Gura Humorului", "Gura Humorului",
+            "Vulturii Fărcășești", "Fărcășești",
+            "CS Timișul Șag", "Timișul Șag",
+            "Sparta Râmnicu Vâlcea",
+            "ACS Speed Academy", "Speed Academy",
+            "FC Petrolul Ploiești 2", "FC Petrolul Ploiești", "Petrolul Ploiești", "Petrolul",
+            "CSM Târgu Jiu",
+            "CS Gloria Albești",
+            "USV Iași",
+            "Minaur Baia Mare", "Minaur",
+            "Sepsi OSK Sfântu Gheorghe II", "Sepsi OSK Sfântu Gheorghe", "Sepsi OSK", "Sepsi",
+            "Petrolul Potcoava",
+            "FC Academica Clinceni II", "Academica Clinceni",
+            "Oltul Curtișoara",
+            "Industria Galda de Jos", "Galda de Jos",
+            "Viitorul Onești",
+            "CSO Tricolorul Breaza", "Tricolorul Breaza",
+            "Flacăra Moreni",
+            "Sănătatea Cluj",
+            "CS Minerul Lupeni", "Minerul Lupeni",
+            "CS Național Sebiș", "Național Sebiș",
+            "Olimpic Cetate Râșnov", "Cetate Râșnov",
+            "CS Avântul Periam", "Avântul Periam",
+            "CSM Pașcani",
+            "Minerul Ocna Dej", "Ocna Dej",
+            "Urban Titu",
+            "Jiul Petroșani", "Jiul",
+            "CSM Olimpia Satu Mare", "Olimpia Satu Mare",
+            "Progresul Șomcuta Mare", "Șomcuta Mare",
+            "FC Unirea Dej", "Unirea Dej",
+            "Ceahlăul Piatra Neamț", "Ceahlăul",
+            "ACS ARO Muscelul Câmpulung", "Muscelul Câmpulung",
+            "Înainte Modelu", "ACS Înainte Modelu",
+            "Lotus Băile Felix", "Băile Felix",
+            "CSO Plopeni",
+            "Metalurgistul Cugir",
+            "SCM Zalău",
+            "Tractorul Cetate",
+            "CSM Deva",
+            "Progresul Pecica",
+            "Fortuna Becicherecu Mic", "Becicherecu Mic",
+            "Avântul Buzău",
+            "Gilortul Târgu Cărbunești", "Gilortul",
+            "Hușana Huși",
+            "CSM Bacău",
+            "Viitorul Ianca",
+            "Poseidon 2 Mai",
+            "Mostiștea Ulmu",
+            "Recolta Gheorghe Doja",
+            "FC Ozana Târgu Neamț", "Ozana Târgu Neamț",
+            "Viitorul Dăești",
+            "FC Bistrița",
+            "ACS Sport Team",
+            "Dacia Unirea Brăila", "Dacia Brăila",
+            "CS Medgidia",
+            "Crișul Sântandrei", "Sântandrei",
+            "Olimpia MCMXXI Satu Mare",
+            "CSO Băicoi",
+            "CSU Alba Iulia",
+            "FC Dinamo II București",
+            "Cetatea Turnu Măgurele", "Turnu Măgurele",
+            "CSM Alexandria",
+            "Bradul Putna",
+            "FCU Craiova", "FC U Craiova",
+            "Ciucaș Tărlungeni",
+            "CS U Craiova II", "Universitatea Craiova", "U Craiova",
+            "FC Pucioasa",
+            "Phoenix Buziaș",
+            "CSU Galați",
+            "CSM Codlea",
+            "Retezatul Hațeg",
+            "ASC Corona Brașov", "Corona Brașov",
+            "SR Brașov",
+            "CS Tunari",
+            "Cozia Călimănești",
+            "Dunărea Călărași",
+            "FC Rapid II București", "FC Rapid București", "Rapid București", "Rapid",
+            "Olimpic Zărnești",
+            "Agricola Borcea",
+            "FC Botoșani 2", "FC Botoșani", "Botoșani",
+            "CS Blejoi",
+            "CS Păulești",
+            "CSM Râmnicu Sărat",
+            "FCV Farul II Constanța", "FCV Farul Constanța", "Farul Constanța", "Farul",
+            "Aerostar Bacău",
+            "CS Inter Ilfov",
+            "Victoria Ineu",
+            "CSM Sighetu Marmației", "Sighetu Marmației",
+            "FC Argeș II Pitești", "FC Argeș Pitești", "Argeș Pitești", "FC Argeș",
+            "CSM Vaslui",
+            "AS CFR Brașov",
+            "CSM Olimpia Salonta", "Salonta",
+            "Victoria Carei",
+            "Chimia Brazi", "CS Chimia Brazi",
+            "Ripensia Timișoara", "Ripensia",
+            "ACS Foresta Suceava", "Foresta Suceava",
+            "CS Ocna Mureș", "Ocna Mureș",
+            "CS Zlatna",
+            "Gloria Lunca Teuz Cermei", "Cermei",
+            "CS Real Bradu",
+            "CS Mioveni II", "CS Mioveni", "Mioveni",
+            "CSM Moinești",
+            "Gauss Bacău",
+            "CS Oșorhei",
+            "CS Luceafărul Oradea", "Luceafărul Oradea",
+            "Club Atletic Oradea", "CAO Oradea",
+            "CS Făurei",
+            "Sportul Chiscani",
+            "FC Precizia Săcele", "Precizia Săcele",
+            "ACS Kids Tâmpa Brașov", "Kids Tâmpa Brașov",
+            "ACS Daco-Getica București", "Daco-Getica",
+            "FCSB II", "FCSB",
+            "Venus București", "ASC Venus București",
+            "FC Petrolul Berca",
+            "Recolta Sălcioara",
+            "Montana Pătârlagele",
+            "Venus Independența",
+            "CSM Oltenița",
+            "ACS Progresul Ezeriș",
+            "Sticla Arieșul Turda", "Arieșul Turda",
+            "CFR II Cluj", "CFR Cluj", "CFR",
+            "CS Năvodari",
+            "CS Portul Constanța",
+            "CSO Ovidiu",
+            "FC Zagon",
+            "CS Avântul Valea Mărului",
+            "Victoria Tecuci",
+            "FC Bolintin Malu Spart",
+            "Pandurii Târgu Jiu", "Pandurii",
+            "CS Vulcan",
+            "Aurul Brad",
+            "CS Amara",
+            "CS Viitorul Axintele",
+            "CSM Fetești",
+            "CS Știința Miroslava", "Știința Miroslava",
+            "Progresul Cernica",
+            "CS Viitorul Domnești",
+            "FC Baia Mare",
+            "CS Drobeta",
+            "AFC Gaz Metan Târgu Mureș",
+            "CSM Târgu Mureș",
+            "CS Iernut",
+            "Vedița Colonești", "Vedița",
+            "FC Olt Scornicești", "Scornicești",
+            "Sportul Șimleu Silvaniei", "Șimleu Silvaniei",
+            "Unirea Tășnad",
+            "FC Inter Sibiu", "Inter Sibiu",
+            "LSS Voința Sibiu", "Voința Sibiu",
+            "Gaz Metan II Mediaș",
+            "FC Avrig",
+            "CS Măgura Cisnădie", "Cisnădie",
+            "FC Hermannstadt II",
+            "Bucovina Rădăuți",
+            "Rapid Buzescu",
+            "CSM Lugoj",
+            "CS Unirea Sânnicolau Mare", "Sânnicolau Mare",
+            "CS Nuova Mama Mia Becicherecu Mic", "Nuova Mama Mia",
+            "Millenium Giarmata",
+            "FC Delta Tulcea", "Delta Tulcea",
+            "AS Săgeata Stejaru", "Săgeata Stejaru",
+            "ACS Minerul Costești",
+            "FC Panciu",
+            "United Ploiești",
+            "Teleajenul Vălenii de Munte", "Vălenii de Munte",
+            "Petrolistul Boldești",
+            "ASCS Petrolul 95 Ploiești",
+            "Colțea Brașov",
+            "CS Triumf Bârca",
+            "Dorna Vatra Dornei", "Vatra Dornei",
+            "CSF CFR 1933 Timișoara",
+            "FC Farul Constanța",
+            "FC Universitatea Cluj", "Universitatea Cluj", "U Cluj",
+            "UTA Arad", "UTA",
+            "Corvinul Hunedoara", "Corvinul"
+        ];
+
         const TARI_ALIASURI = {
-            "romania": ["romania", "românia", "rou", "ro", "liga 1", "superliga", "fcsb", "steaua", "dinamo", "rapid", "cfr cluj", "universitatea craiova", "farul", "sepsi", "uta", "petrolul", "hermannstadt", "botosani", "botoșani", "poli iasi", "poli iași", "otelul", "oțelul", "cluj", "bucuresti", "bucurești", "craiova", "timisoara", "timișoara", "constanta", "constanța", "brasov", "brașov", "sibiu", "arad", "ploiesti", "ploiești", "galati", "galați", "iasi", "iași"],
+            "romania": ["romania", "românia", "rou", "ro", "liga 1", "liga 2", "superliga", "cupa romaniei", "cupa româniei", ...ECHIPE_FOTBAL_ROMANESTI],
             "anglia": ["anglia", "england", "eng", "uk", "premier league", "championship", "fa cup", "efl", "arsenal", "chelsea", "liverpool", "manchester city", "manchester united", "tottenham", "newcastle", "aston villa", "brighton", "everton", "west ham", "fulham", "bournemouth", "crystal palace", "nottingham forest", "sunderland", "wolves", "leicester", "leeds"],
             "spania": ["spania", "spain", "esp", "la liga", "laliga", "copa del rey", "real madrid", "barcelona", "atletico madrid", "atlético madrid", "sevilla", "valencia", "villarreal", "real sociedad", "real betis", "athletic bilbao", "osasuna", "getafe", "celta vigo", "girona"],
             "italia": ["italia", "italy", "ita", "serie a", "serie b", "coppa italia", "inter", "ac milan", "milan", "juventus", "napoli", "roma", "as roma", "lazio", "atalanta", "fiorentina", "bologna", "torino", "udinese", "genoa", "verona"],
@@ -347,7 +587,6 @@
             }
         });
 
-        // Meniu mobil
         const menuBtn = document.getElementById("mobileMenuBtn");
         const mobileMenu = document.getElementById("mobileMenu");
         const menuIcon = document.getElementById("menuIcon");
@@ -367,6 +606,31 @@
                 .trim();
         }
 
+        const ECHIPE_ROMANESTI_NORM = Array.from(new Set(
+            ECHIPE_FOTBAL_ROMANESTI.map(normalizeazaText).filter(Boolean)
+        ));
+
+        function contineTermenExact(text, normTerm) {
+            if (!normTerm) return false;
+            if (normTerm.length <= 3) {
+                const escaped = normTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i").test(text);
+            }
+            return text.includes(normTerm);
+        }
+
+        function esteEchipaRomanesca(ev) {
+            const fullText = normalizeazaText([
+                ev.meci || "",
+                Array.isArray(ev.teams) ? ev.teams.join(" ") : "",
+                ev.categorie || "",
+                ev.canal || "",
+                ev.sport || ""
+            ].join(" "));
+            if (!fullText) return false;
+            return ECHIPE_ROMANESTI_NORM.some(echipa => contineTermenExact(fullText, echipa));
+        }
+
         function potrivesteTermenInText(text, term) {
             if (!term) return true;
             if (text.includes(term)) return true;
@@ -379,14 +643,7 @@
             for (const [taraKey, aliasuri] of Object.entries(TARI_ALIASURI)) {
                 const normAliases = aliasuri.map(a => normalizeazaText(a));
                 if (term === normalizeazaText(taraKey) || normAliases.includes(term)) {
-                    if (normAliases.some(alias => {
-                        if (!alias) return false;
-                        if (alias.length <= 3) {
-                            const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-                            return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i").test(text);
-                        }
-                        return text.includes(alias);
-                    })) {
+                    if (normAliases.some(alias => contineTermenExact(text, alias))) {
                         return true;
                     }
                 }
@@ -394,7 +651,7 @@
             return false;
         }
 
-        function calculeazaRelevanta(ev, queryNorm) {
+        function calculeazaRelevanta(ev, queryNorm, isRoTeam) {
             if (!queryNorm) return 0;
 
             const meciText = normalizeazaText(ev.meci || "");
@@ -423,6 +680,10 @@
                 else if (catText.includes(token)) score += 7;
                 else if (canalText.includes(token)) score += 5;
                 else if (potrivesteTermenInText(fullText, token)) score += 4;
+            }
+
+            if (isRoTeam) {
+                score += 150;
             }
 
             return score;
@@ -598,9 +859,10 @@
             const filtrate = [];
             for (const ev of toateEvenimentele) {
                 if (!potrivesteSport(ev, sportSelectat)) continue;
-                const scor = calculeazaRelevanta(ev, queryNorm);
+                const isRoTeam = esteEchipaRomanesca(ev);
+                const scor = calculeazaRelevanta(ev, queryNorm, isRoTeam);
                 if (scor < 0) continue;
-                filtrate.push({ ev, scor });
+                filtrate.push({ ev, scor, isRoTeam });
             }
 
             const totalFiltrate = filtrate.length;
@@ -620,6 +882,7 @@
             const liveItems = filtrate
                 .filter(item => esteLive(item.ev))
                 .sort((a, b) => {
+                    if (a.isRoTeam !== b.isRoTeam) return a.isRoTeam ? -1 : 1;
                     if (queryNorm && b.scor !== a.scor) return b.scor - a.scor;
                     return prioritateLiveSport(a.ev) - prioritateLiveSport(b.ev);
                 })
@@ -632,6 +895,7 @@
             const viitoareItems = filtrate
                 .filter(item => !liveSet.has(item.ev))
                 .sort((a, b) => {
+                    if (a.isRoTeam !== b.isRoTeam) return a.isRoTeam ? -1 : 1;
                     if (queryNorm && b.scor !== a.scor) return b.scor - a.scor;
                     const minA = parseMinuteDinZi(a.ev.ora);
                     const minB = parseMinuteDinZi(b.ev.ora);
