@@ -884,49 +884,59 @@
             iosGuideCard.classList.toggle('hidden', os !== 'ios');
         }
 
+        function activateDevice(deviceName, options = {}) {
+            const matchingBtn = Array.from(deviceButtons).find(b => b.dataset.device === deviceName);
+            if (!matchingBtn) return;
+
+            const isMobile = deviceName === 'Mobil / Tabletă';
+            const isPc = deviceName === 'PC / Laptop';
+
+            deviceButtons.forEach(b => b.classList.remove('active'));
+            matchingBtn.classList.add('active');
+
+            selectedDeviceLabel.textContent = deviceName;
+
+            if (isMobile) {
+                mobileOsSection.classList.remove('hidden');
+                pcGuideSection.classList.add('hidden');
+                firestickDownloaderSection.classList.add('hidden');
+                featuredAppSection.classList.add('hidden');
+                otherAppsSection.classList.add('hidden');
+                deviceHint.innerHTML = `Ai ales <strong class="text-green-400">Mobil / Tabletă</strong>. Selectează <strong>Android</strong> sau <strong>Apple (iOS)</strong> mai jos.`;
+
+                if (options.os === 'ios' || options.os === 'android') {
+                    selectMobileOs(options.os);
+                }
+            } else if (isPc) {
+                mobileOsSection.classList.add('hidden');
+                pcGuideSection.classList.remove('hidden');
+                firestickDownloaderSection.classList.add('hidden');
+                featuredAppSection.classList.add('hidden');
+                otherAppsSection.classList.add('hidden');
+                deviceHint.innerHTML = `Ai ales <strong class="text-green-400">PC / Laptop</strong>. Poți descărca <strong>Golden Player</strong> pentru Windows, poți lansa <strong>Web Player</strong> sau poți folosi <strong>Smarters IPTV</strong>.`;
+            } else {
+                mobileOsSection.classList.add('hidden');
+                pcGuideSection.classList.add('hidden');
+                configureTvOrAndroidGuide(deviceName);
+                deviceHint.innerHTML = deviceName === 'Firestick'
+                    ? `Se afișează ghidul pentru <strong class="text-green-400">Firestick</strong> (cu <strong>Downloader</strong> și <strong>Smarters IPTV</strong>).`
+                    : `Se afișează ghidul pentru <strong class="text-green-400">${deviceName}</strong>. Poți alege oricând alt dispozitiv.`;
+            }
+
+            const wasHidden = tutorialDetails.classList.contains('hidden');
+            tutorialDetails.classList.remove('hidden');
+
+            if (options.scroll || wasHidden) {
+                tutorialDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
         btnOsAndroid.addEventListener('click', () => selectMobileOs('android'));
         btnOsIos.addEventListener('click', () => selectMobileOs('ios'));
 
         deviceButtons.forEach(btn => {
             btn.addEventListener('click', () => {
-                const deviceName = btn.dataset.device;
-                const isMobile = deviceName === 'Mobil / Tabletă';
-                const isPc = deviceName === 'PC / Laptop';
-
-                deviceButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                selectedDeviceLabel.textContent = deviceName;
-
-                if (isMobile) {
-                    mobileOsSection.classList.remove('hidden');
-                    pcGuideSection.classList.add('hidden');
-                    firestickDownloaderSection.classList.add('hidden');
-                    featuredAppSection.classList.add('hidden');
-                    otherAppsSection.classList.add('hidden');
-                    deviceHint.innerHTML = `Ai ales <strong class="text-green-400">Mobil / Tabletă</strong>. Selectează <strong>Android</strong> sau <strong>Apple (iOS)</strong> mai jos.`;
-                } else if (isPc) {
-                    mobileOsSection.classList.add('hidden');
-                    pcGuideSection.classList.remove('hidden');
-                    firestickDownloaderSection.classList.add('hidden');
-                    featuredAppSection.classList.add('hidden');
-                    otherAppsSection.classList.add('hidden');
-                    deviceHint.innerHTML = `Ai ales <strong class="text-green-400">PC / Laptop</strong>. Poți descărca <strong>Golden Player</strong> pentru Windows, poți lansa <strong>Web Player</strong> sau poți folosi <strong>Smarters IPTV</strong>.`;
-                } else {
-                    mobileOsSection.classList.add('hidden');
-                    pcGuideSection.classList.add('hidden');
-                    configureTvOrAndroidGuide(deviceName);
-                    deviceHint.innerHTML = deviceName === 'Firestick'
-                        ? `Se afișează ghidul pentru <strong class="text-green-400">Firestick</strong> (cu <strong>Downloader</strong> și <strong>Smarters IPTV</strong>).`
-                        : `Se afișează ghidul pentru <strong class="text-green-400">${deviceName}</strong>. Poți alege oricând alt dispozitiv.`;
-                }
-
-                const wasHidden = tutorialDetails.classList.contains('hidden');
-                tutorialDetails.classList.remove('hidden');
-
-                if (wasHidden) {
-                    tutorialDetails.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
+                activateDevice(btn.dataset.device, { scroll: true });
             });
         });
 
@@ -942,6 +952,14 @@
             deviceButtons.forEach(b => b.classList.remove('active'));
             deviceHint.innerHTML = `Apasă pe un buton de mai sus (de exemplu <strong class="text-gray-300">Smart TV</strong>, <strong class="text-gray-300">Firestick</strong>, <strong class="text-gray-300">Android TV / Box</strong>, <strong class="text-gray-300">Mobil / Tabletă</strong> sau <strong class="text-gray-300">PC / Laptop</strong>) pentru a afișa instrucțiunile.`;
         });
+
+        // Preselectează dispozitivul dacă este transmis în URL (ex. din index.html)
+        const urlParams = new URLSearchParams(window.location.search);
+        const deviceFromUrl = urlParams.get('device');
+        const osFromUrl = urlParams.get('os');
+        if (deviceFromUrl) {
+            activateDevice(deviceFromUrl, { os: osFromUrl, scroll: true });
+        }
     </script>
 
 </body>
