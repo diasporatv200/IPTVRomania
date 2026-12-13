@@ -166,7 +166,7 @@
         <section id="liveSection" class="hidden">
             <div class="flex items-center gap-3 mb-4">
                 <span class="live-badge inline-flex items-center gap-2 bg-red-600 text-white text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full">
-                    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
                     LIVE
                 </span>
                 <h2 class="text-lg sm:text-xl font-extrabold text-white">În desfășurare acum</h2>
@@ -289,6 +289,18 @@
             menuIcon.classList.toggle("fa-bars", isHidden);
             menuIcon.classList.toggle("fa-xmark", !isHidden);
         });
+
+        function mapEntry(item) {
+            if (!item || typeof item !== "object") return item;
+            return {
+                ...item,
+                meci: item.meci || item.title || item.name || "",
+                sport: item.sport_label || item.sport || "",
+                ora: item.ora || item.time_label || item.starts_at || item.programme_date || "",
+                categorie: item.categorie || item.category || item.provider_name || "",
+                canal: item.canal || item.name || item.channel_label || item.title || ""
+            };
+        }
 
         function esteLive(ev) {
             const flag = String(ev.live || ev.isLive || ev.status || "").toLowerCase();
@@ -495,7 +507,10 @@
             try {
                 const res = await fetch(WORKER_URL);
                 const data = await res.json();
-                toateEvenimentele = Array.isArray(data) ? data : (data.evenimente || data.events || []);
+                const lista = Array.isArray(data)
+                    ? data
+                    : (data.entries || data.evenimente || data.events || []);
+                toateEvenimentele = lista.map(mapEntry);
                 sincronizeazaFiltre();
                 afiseazaEvenimente();
             } catch (e) {
@@ -526,3 +541,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
