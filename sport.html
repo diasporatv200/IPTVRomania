@@ -24,16 +24,40 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        /* Fixare robustă pe mobil și desktop fără conflicte de overflow/backdrop */
+        #topNavbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 60;
+            background-color: #0b0f19;
+        }
+        #sportsDrawer {
+            position: fixed;
+            top: 80px;
+            bottom: 0;
+            left: 0;
+            z-index: 45;
+            transition: transform 0.28s ease-out;
+        }
+        #toggleDrawerBtn {
+            position: fixed;
+            top: 96px;
+            z-index: 55;
+            transition: left 0.28s ease-out, background-color 0.2s ease;
+        }
     </style>
 </head>
-<body class="bg-[#0b0f19] text-gray-200 font-sans antialiased selection:bg-green-500 selection:text-black overflow-x-hidden">
+<body class="bg-[#0b0f19] text-gray-200 font-sans antialiased selection:bg-green-500 selection:text-black pt-20">
 
     <!-- Navbar -->
-    <header class="sticky top-0 z-50 bg-[#0b0f19]/95 backdrop-blur-md border-b border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-            <a href="index.html" class="text-xl sm:text-2xl font-black tracking-wider text-white flex items-center gap-2">
-                <i class="fa-solid fa-play text-green-500 text-lg sm:text-xl"></i>
-                <span>Televiziune<span class="text-green-500">DIASPORA</span></span>
+    <header id="topNavbar" class="border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2">
+            <a href="index.html" class="text-xl sm:text-2xl font-black tracking-wider text-white flex items-center gap-2 min-w-0">
+                <i class="fa-solid fa-play text-green-500 text-lg sm:text-xl flex-shrink-0"></i>
+                <span class="truncate">Televiziune<span class="text-green-500">DIASPORA</span></span>
             </a>
 
             <!-- Navigație Desktop -->
@@ -44,14 +68,14 @@
                 <a href="sport.html" class="text-green-400 font-bold border-b-2 border-green-500 pb-1">Ghid Sportiv</a>
             </nav>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 flex-shrink-0">
                 <a href="https://wa.me/447417323103?text=Buna%20ziua,%20doresc%20un%20test%20gratuit" target="_blank"
                    class="hidden sm:inline-flex bg-green-500 hover:bg-green-400 text-black font-bold px-4 sm:px-5 py-2.5 rounded-full transition transform hover:scale-105 items-center gap-2 text-xs sm:text-sm shadow-lg shadow-green-500/20 whitespace-nowrap">
                     <i class="fa-brands fa-whatsapp text-base"></i>
                     <span>Test Gratuit 24H</span>
                 </a>
 
-                <button id="mobileMenuBtn" class="lg:hidden p-2 text-gray-400 hover:text-white focus:outline-none" aria-label="Meniu">
+                <button id="mobileMenuBtn" type="button" class="lg:hidden flex-shrink-0 w-10 h-10 flex items-center justify-center text-gray-200 hover:text-white focus:outline-none" aria-label="Meniu">
                     <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
                 </button>
             </div>
@@ -70,16 +94,17 @@
         </div>
     </header>
 
-    <!-- Bară Laterală Fixă Lipită de Stânga (Vizibilă implicit, fără blur, fără scrollbar) -->
-    <aside id="sportsDrawer"
-           class="fixed left-0 top-20 bottom-0 z-40 w-64 sm:w-72 bg-[#0f1626] border-r border-gray-800 shadow-2xl transform translate-x-0 transition-transform duration-300 ease-out flex flex-col">
+    <!-- Buton Slide Fix (rămâne lipit la scroll) -->
+    <button id="toggleDrawerBtn" type="button"
+            aria-label="Ascunde sau arată lista de sporturi"
+            style="left: 0px;"
+            class="w-9 h-10 bg-[#0f1626] hover:bg-gray-800 text-green-400 border border-l-0 border-gray-700 rounded-r-xl flex items-center justify-center shadow-lg">
+        <i id="drawerArrow" class="fa-solid fa-angles-left text-xs transition-transform duration-300"></i>
+    </button>
 
-        <!-- Buton Slide Atașat pe Marginea Dreaptă -->
-        <button id="toggleDrawerBtn" type="button"
-                aria-label="Ascunde sau arată lista de sporturi"
-                class="absolute -right-9 top-5 w-9 h-10 bg-[#0f1626] hover:bg-gray-800 text-green-400 border border-l-0 border-gray-700 rounded-r-xl flex items-center justify-center shadow-lg transition">
-            <i id="drawerArrow" class="fa-solid fa-angles-left text-xs transition-transform duration-300"></i>
-        </button>
+    <!-- Bară Laterală Fixă Lipită de Stânga (Ascunsă implicit pe telefon, vizibilă pe desktop) -->
+    <aside id="sportsDrawer"
+           class="w-64 sm:w-72 bg-[#0f1626] border-r border-gray-800 shadow-2xl flex flex-col">
 
         <!-- Antet Bară Sporturi -->
         <div class="px-3.5 py-2.5 border-b border-gray-800 flex items-center justify-between flex-shrink-0">
@@ -276,7 +301,7 @@
 
         let toateEvenimentele = [];
         let sportSelectat = "ALL";
-        let drawerDeschis = true;
+        let drawerDeschis = window.innerWidth >= 768;
         let searchDebounceTimer = null;
 
         const sportsDrawer = document.getElementById("sportsDrawer");
@@ -299,12 +324,21 @@
 
         function setDrawerState(open) {
             drawerDeschis = open;
-            sportsDrawer.classList.toggle("-translate-x-full", !open);
-            sportsDrawer.classList.toggle("translate-x-0", open);
-            drawerArrow.classList.toggle("rotate-180", !open);
+            const width = sportsDrawer.offsetWidth || (window.innerWidth >= 640 ? 288 : 256);
+            sportsDrawer.style.transform = open ? "translateX(0px)" : "translateX(-100%)";
+            toggleDrawerBtn.style.left = open ? `${width}px` : "0px";
+            drawerArrow.style.transform = open ? "rotate(0deg)" : "rotate(180deg)";
         }
 
-        toggleDrawerBtn.addEventListener("click", () => setDrawerState(!drawerDeschis));
+        setDrawerState(drawerDeschis);
+        window.addEventListener("resize", () => setDrawerState(drawerDeschis));
+
+        toggleDrawerBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setDrawerState(!drawerDeschis);
+        });
+
         document.addEventListener("keydown", (e) => {
             const isInputFocused = document.activeElement === searchInput ||
                 ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
@@ -509,7 +543,7 @@
                     sportSelectat = btn.dataset.sport;
                     sincronizeazaFiltre();
                     afiseazaEvenimente();
-                    if (window.innerWidth < 1024) setDrawerState(false);
+                    if (window.innerWidth < 768) setDrawerState(false);
                 });
             });
         }
