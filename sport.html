@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghid Sportiv Live – Ce Canal Transmite Meciul? | TV Diaspora</title>
+    <title>Ghid Sportiv | TV Diaspora</title>
     <!-- Favicon Triunghi Verde -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M28 18 C28 13 34 10 38 12 L84 45 C88 47 88 53 84 55 L38 88 C34 90 28 87 28 82 Z' fill='%2322c55e'/%3E%3C/svg%3E">
     <!-- Tailwind CSS CDN -->
@@ -13,6 +13,16 @@
     <style>
         .glow-green {
             box-shadow: 0 0 25px rgba(34, 197, 94, 0.2);
+        }
+        .live-badge {
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.45);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
@@ -60,16 +70,52 @@
         </div>
     </header>
 
-    <!-- Hero + Bara de Căutare -->
-    <section class="py-10 sm:py-14 px-4 sm:px-6 max-w-5xl mx-auto text-center">
-        <span class="inline-block py-1 px-4 rounded-full bg-green-950/70 border border-green-500/40 text-green-400 text-xs font-bold tracking-widest uppercase mb-4">
+    <!-- Bară Laterală Fixă Lipită de Stânga (Vizibilă implicit, fără blur, fără scrollbar) -->
+    <aside id="sportsDrawer"
+           class="fixed left-0 top-20 bottom-0 z-40 w-64 sm:w-72 bg-[#0f1626] border-r border-gray-800 shadow-2xl transform translate-x-0 transition-transform duration-300 ease-out flex flex-col">
+
+        <!-- Buton Slide Atașat pe Marginea Dreaptă -->
+        <button id="toggleDrawerBtn" type="button"
+                aria-label="Ascunde sau arată lista de sporturi"
+                class="absolute -right-9 top-5 w-9 h-10 bg-[#0f1626] hover:bg-gray-800 text-green-400 border border-l-0 border-gray-700 rounded-r-xl flex items-center justify-center shadow-lg transition">
+            <i id="drawerArrow" class="fa-solid fa-angles-left text-xs transition-transform duration-300"></i>
+        </button>
+
+        <!-- Antet Bară Sporturi -->
+        <div class="px-3.5 py-2.5 border-b border-gray-800 flex items-center justify-between flex-shrink-0">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+                <i class="fa-solid fa-trophy text-green-400"></i>
+                Sporturi
+            </span>
+            <button id="resetSportBtn" type="button"
+                    class="hidden text-[11px] text-green-400 hover:underline font-semibold">
+                Reset
+            </button>
+        </div>
+
+        <!-- Lista Sporturilor (fără scrollbar) -->
+        <div id="sportsSidebar" class="no-scrollbar flex-1 overflow-y-auto px-2 py-1.5 space-y-0.5">
+            <!-- Populat automat din JS -->
+        </div>
+    </aside>
+
+    <!-- Header Ghid + Bara de Căutare + Filtre Rapide -->
+    <section class="py-8 sm:py-10 px-4 sm:px-6 max-w-6xl mx-auto text-center">
+        <span class="inline-block py-1 px-4 rounded-full bg-green-950/70 border border-green-500/40 text-green-400 text-xs font-bold tracking-widest uppercase mb-3">
             Program Sportiv Actualizat
         </span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
-            Pe ce canal este <span class="text-green-400">meciul tău?</span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Ghid <span class="text-green-400">Sportiv</span>
         </h1>
-        <p class="text-gray-400 text-xs sm:text-base max-w-2xl mx-auto mb-8">
-            Caută după echipă, luptător, competiție sau sport și vezi exact numele canalului și categoria din aplicația TV.
+
+        <!-- Mesaj motivant alb sub titlu -->
+        <p class="mt-4 mb-6 text-white font-semibold tracking-wide text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            Nu rata nici un eveniment sportiv! Găsești în câteva secunde meciurile, galele și competițiile care contează și treci instant la vizionare.
+        </p>
+
+        <!-- Descriere tehnică cu spațiu deasupra și dedesubt -->
+        <p class="text-gray-400 text-xs sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+            Caută după echipă, meci, luptător sau eveniment sportiv și vezi exact numele canalului și categoria din grila de programe.
         </p>
 
         <!-- Input Search -->
@@ -78,61 +124,85 @@
             <input
                 id="searchInput"
                 type="text"
-                placeholder="Ex: Real Madrid, Liverpool, UFC, Box, Craiova, Tenis..."
+                placeholder="Exemple: Real Madrid, Universitatea Craiova, Tyson Fury, Carlos Alcaraz..."
                 class="w-full bg-gray-900 border-2 border-gray-800 focus:border-green-500 rounded-2xl py-4 pl-12 pr-12 text-white placeholder-gray-500 text-sm sm:text-base outline-none transition glow-green"
             />
-            <button id="clearSearch" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-sm">
+            <button id="clearSearch" type="button" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-sm" aria-label="Șterge căutarea">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
         </div>
 
-        <!-- Filtre Rapide pe Sport -->
-        <div id="sportFilters" class="flex flex-wrap items-center justify-center gap-2 mt-5">
-            <button data-sport="ALL" class="filter-btn bg-green-500 text-black font-bold px-3.5 py-1.5 rounded-full text-xs transition">
+        <!-- Filtre Rapide Sub Bara de Search -->
+        <div id="quickFilters" class="flex flex-wrap items-center justify-center gap-2 mt-5">
+            <button type="button" data-sport="ALL" class="quick-filter-btn bg-green-500 text-black font-bold px-3.5 py-1.5 rounded-full text-xs transition">
                 Toate sporturile
             </button>
-            <button data-sport="Fotbal" class="filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
+            <button type="button" data-sport="Fotbal" class="quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
                 ⚽ Fotbal
             </button>
-            <button data-sport="Sporturi de contact" class="filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
+            <button type="button" data-sport="Sporturi de contact" class="quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
                 🥊 Box & MMA / UFC
             </button>
-            <button data-sport="Baschet" class="filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
+            <button type="button" data-sport="Baschet" class="quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
                 🏀 Baschet
             </button>
-            <button data-sport="Tenis" class="filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
+            <button type="button" data-sport="Tenis" class="quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
                 🎾 Tenis
             </button>
-            <button data-sport="Motorsport" class="filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
+            <button type="button" data-sport="Motorsport" class="quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition">
                 🏎️ Motorsport
             </button>
         </div>
 
-        <!-- Status rezultate -->
         <div class="mt-4 text-xs text-gray-500" id="statusBar">
             Se încarcă programul evenimentelor sportive...
         </div>
     </section>
 
-    <!-- Lista de Evenimente -->
-    <section class="pb-16 px-4 sm:px-6 max-w-6xl mx-auto">
-        <div id="eventsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Cardurile se generează automat din JS -->
-        </div>
+    <!-- Conținut Principal: LIVE + Ce urmează -->
+    <main class="pb-16 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
+
+        <!-- Secțiunea LIVE ACUM -->
+        <section id="liveSection" class="hidden">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="live-badge inline-flex items-center gap-2 bg-red-600 text-white text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                    LIVE
+                </span>
+                <h2 class="text-lg sm:text-xl font-extrabold text-white">În desfășurare acum</h2>
+                <span id="liveCount" class="text-xs text-gray-400"></span>
+            </div>
+            <div id="liveContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- Secțiunea CE URMEAZĂ / PROGRAM DUPĂ ORĂ -->
+        <section id="upcomingSection">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-regular fa-clock text-green-400 text-lg"></i>
+                    <h2 id="upcomingTitle" class="text-lg sm:text-xl font-extrabold text-white">
+                        Urmează curând
+                    </h2>
+                </div>
+                <span id="upcomingCount" class="text-xs text-gray-400"></span>
+            </div>
+            <div id="upcomingContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
 
         <!-- Mesaj când nu există rezultate -->
         <div id="emptyState" class="hidden text-center py-12 bg-gray-900/50 border border-gray-800 rounded-2xl">
             <i class="fa-solid fa-tv text-3xl text-gray-600 mb-3"></i>
             <h3 class="text-white font-bold text-base mb-1">Nu am găsit niciun eveniment pentru această căutare</h3>
             <p class="text-gray-400 text-xs max-w-md mx-auto mb-4">
-                Încearcă un alt cuvânt cheie (ex. doar numele unei echipe sau al luptătorului) ori întreabă-ne direct pe WhatsApp.
+                Încearcă un alt cuvânt cheie sau alege alt sport din filtre ori din bara din stânga.
             </p>
             <a href="https://wa.me/447417323103?text=Buna%20ziua,%20pe%20ce%20canal%20pot%20vedea%20meciul..." target="_blank"
                class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-400 text-black font-bold px-4 py-2 rounded-xl text-xs transition">
                 <i class="fa-brands fa-whatsapp"></i> Întreabă pe WhatsApp
             </a>
         </div>
-    </section>
+
+    </main>
 
     <!-- Buton Flotant WhatsApp -->
     <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50">
@@ -151,14 +221,64 @@
     <script>
         const WORKER_URL = "https://sport.diasporatv200.workers.dev";
 
+        // Toate sporturile prezente pe GoldenEvents + emoticon + denumire în română
+        const SPORTURI_CONFIG = [
+            { key: "ALL", label: "Toate sporturile", emoji: "📺", match: [] },
+            { key: "Fotbal", label: "Fotbal", emoji: "⚽", match: ["fotbal", "football", "soccer"] },
+            { key: "Baschet", label: "Baschet", emoji: "🏀", match: ["baschet", "basketball"] },
+            { key: "Tenis", label: "Tenis", emoji: "🎾", match: ["tenis", "tennis"] },
+            { key: "Hochei pe gheață", label: "Hochei pe gheață", emoji: "🏒", match: ["hochei", "hockey"] },
+            { key: "Fotbal american", label: "Fotbal american", emoji: "🏈", match: ["fotbal american", "american football", "nfl"] },
+            { key: "Baseball", label: "Baseball", emoji: "⚾", match: ["baseball"] },
+            { key: "Rugby", label: "Rugby", emoji: "🏉", match: ["rugby"] },
+            { key: "Volei", label: "Volei", emoji: "🏐", match: ["volei", "volleyball"] },
+            { key: "Crichet", label: "Crichet", emoji: "🏏", match: ["crichet", "cricket"] },
+            { key: "Golf", label: "Golf", emoji: "⛳", match: ["golf"] },
+            { key: "Ciclism", label: "Ciclism", emoji: "🚴", match: ["ciclism", "cycling"] },
+            { key: "Motorsport", label: "Motorsport", emoji: "🏎️", match: ["motorsport", "formula", "moto"] },
+            { key: "Sporturi de contact", label: "Sporturi de contact", emoji: "🥊", match: ["contact", "combat", "box", "boxing", "mma", "ufc"] },
+            { key: "Darts", label: "Darts", emoji: "🎯", match: ["darts"] },
+            { key: "Schi", label: "Schi", emoji: "⛷️", match: ["schi", "skiing"] },
+            { key: "Biatlon", label: "Biatlon", emoji: "🎿", match: ["biatlon", "biathlon"] },
+            { key: "Înot", label: "Înot", emoji: "🏊", match: ["înot", "inot", "swimming"] },
+            { key: "Patinaj", label: "Patinaj", emoji: "⛸️", match: ["patinaj", "skating"] },
+            { key: "Atletism", label: "Atletism", emoji: "🏃", match: ["atletism", "athletics"] },
+            { key: "Alte sporturi", label: "Alte sporturi", emoji: "🏆", match: ["alte", "other", "unspecified", "sport"] }
+        ];
+
         let toateEvenimentele = [];
         let sportSelectat = "ALL";
+        let drawerDeschis = true;
+
+        const sportsDrawer = document.getElementById("sportsDrawer");
+        const toggleDrawerBtn = document.getElementById("toggleDrawerBtn");
+        const drawerArrow = document.getElementById("drawerArrow");
 
         const searchInput = document.getElementById("searchInput");
         const clearSearch = document.getElementById("clearSearch");
-        const eventsContainer = document.getElementById("eventsContainer");
+        const sportsSidebar = document.getElementById("sportsSidebar");
+        const resetSportBtn = document.getElementById("resetSportBtn");
+        const liveSection = document.getElementById("liveSection");
+        const liveContainer = document.getElementById("liveContainer");
+        const liveCount = document.getElementById("liveCount");
+        const upcomingSection = document.getElementById("upcomingSection");
+        const upcomingTitle = document.getElementById("upcomingTitle");
+        const upcomingContainer = document.getElementById("upcomingContainer");
+        const upcomingCount = document.getElementById("upcomingCount");
         const emptyState = document.getElementById("emptyState");
         const statusBar = document.getElementById("statusBar");
+
+        function setDrawerState(open) {
+            drawerDeschis = open;
+            sportsDrawer.classList.toggle("-translate-x-full", !open);
+            sportsDrawer.classList.toggle("translate-x-0", open);
+            drawerArrow.classList.toggle("rotate-180", !open);
+        }
+
+        toggleDrawerBtn.addEventListener("click", () => setDrawerState(!drawerDeschis));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && drawerDeschis) setDrawerState(false);
+        });
 
         // Meniu mobil
         const menuBtn = document.getElementById("mobileMenuBtn");
@@ -170,6 +290,90 @@
             menuIcon.classList.toggle("fa-xmark", !isHidden);
         });
 
+        function esteLive(ev) {
+            const flag = String(ev.live || ev.isLive || ev.status || "").toLowerCase();
+            const text = `${ev.meci || ""} ${ev.ora || ""} ${ev.canal || ""}`.toLowerCase();
+            return flag === "true" || flag === "live" || /\blive\b/.test(text);
+        }
+
+        function parseMinuteDinZi(oraStr) {
+            if (!oraStr) return 999999;
+            const match24 = String(oraStr).match(/\b(\d{1,2}):(\d{2})\b/);
+            if (match24) {
+                let h = parseInt(match24[1], 10);
+                const m = parseInt(match24[2], 10);
+                const isPM = /\bpm\b/i.test(oraStr);
+                const isAM = /\bam\b/i.test(oraStr);
+                if (isPM && h < 12) h += 12;
+                if (isAM && h === 12) h = 0;
+                return h * 60 + m;
+            }
+            return 999999;
+        }
+
+        function gasesteConfigSport(sportVal) {
+            const s = String(sportVal || "").toLowerCase();
+            for (const cfg of SPORTURI_CONFIG) {
+                if (cfg.key === "ALL") continue;
+                if (s.includes(cfg.key.toLowerCase()) || cfg.match.some(m => s.includes(m))) {
+                    return cfg;
+                }
+            }
+            return SPORTURI_CONFIG[SPORTURI_CONFIG.length - 1];
+        }
+
+        function potrivesteSport(ev, sportKey) {
+            if (sportKey === "ALL") return true;
+            const cfg = SPORTURI_CONFIG.find(c => c.key === sportKey);
+            const s = String(ev.sport || "").toLowerCase();
+            if (!cfg) return s.includes(sportKey.toLowerCase());
+            return s.includes(cfg.key.toLowerCase()) || cfg.match.some(m => s.includes(m));
+        }
+
+        function sincronizeazaFiltre() {
+            resetSportBtn.classList.toggle("hidden", sportSelectat === "ALL");
+
+            document.querySelectorAll(".quick-filter-btn").forEach(btn => {
+                const isMatch = btn.dataset.sport === sportSelectat;
+                btn.className = isMatch
+                    ? "quick-filter-btn bg-green-500 text-black font-bold px-3.5 py-1.5 rounded-full text-xs transition"
+                    : "quick-filter-btn bg-gray-900 hover:bg-gray-800 border border-gray-800 text-gray-300 font-semibold px-3.5 py-1.5 rounded-full text-xs transition";
+            });
+
+            sportsSidebar.innerHTML = SPORTURI_CONFIG.map(cfg => {
+                const count = cfg.key === "ALL"
+                    ? toateEvenimentele.length
+                    : toateEvenimentele.filter(ev => potrivesteSport(ev, cfg.key)).length;
+
+                const activ = sportSelectat === cfg.key;
+                return `
+                    <button type="button" data-sport="${cfg.key}"
+                        class="sidebar-sport-btn w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs transition ${
+                            activ
+                                ? "bg-green-500 text-black font-extrabold"
+                                : "hover:bg-gray-800/80 text-gray-300 font-medium"
+                        }">
+                        <span class="flex items-center gap-2 truncate">
+                            <span class="text-sm leading-none">${cfg.emoji}</span>
+                            <span class="truncate">${cfg.label}</span>
+                        </span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded-full ${
+                            activ ? "bg-black/20 text-black font-bold" : "bg-gray-950 text-gray-400"
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".sidebar-sport-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    sportSelectat = btn.dataset.sport;
+                    sincronizeazaFiltre();
+                    afiseazaEvenimente();
+                    if (window.innerWidth < 1024) setDrawerState(false);
+                });
+            });
+        }
+
         function copiazaCanal(text, btn) {
             navigator.clipboard.writeText(text);
             const original = btn.innerHTML;
@@ -177,39 +381,30 @@
             setTimeout(() => { btn.innerHTML = original; }, 1800);
         }
 
-        function afiseazaEvenimente() {
-            const query = searchInput.value.trim().toLowerCase();
-            clearSearch.classList.toggle("hidden", query.length === 0);
+        function cardHtml(ev, isLiveCard) {
+            const cfg = gasesteConfigSport(ev.sport);
+            const borderClass = isLiveCard
+                ? "border-red-500/50 bg-gradient-to-b from-red-950/20 to-gray-900/90"
+                : "border-gray-800 bg-gray-900/80 hover:border-green-500/40";
 
-            const filtrate = toateEvenimentele.filter(ev => {
-                const sportText = (ev.sport || "").toLowerCase();
-                const potrivesteSport =
-                    sportSelectat === "ALL" ||
-                    sportText.includes(sportSelectat.toLowerCase());
+            const badgeLive = isLiveCard
+                ? `<span class="inline-flex items-center gap-1.5 bg-red-600 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE
+                   </span>`
+                : "";
 
-                const textCautare = `${ev.meci || ""} ${ev.canal || ""} ${ev.categorie || ""} ${ev.sport || ""}`.toLowerCase();
-                const potrivesteText = !query || textCautare.includes(query);
-
-                return potrivesteSport && potrivesteText;
-            });
-
-            statusBar.textContent = `Afișate ${filtrate.length} din ${toateEvenimentele.length} evenimente disponibile`;
-
-            if (filtrate.length === 0) {
-                eventsContainer.innerHTML = "";
-                emptyState.classList.remove("hidden");
-                return;
-            }
-
-            emptyState.classList.add("hidden");
-            eventsContainer.innerHTML = filtrate.slice(0, 100).map(ev => `
-                <div class="bg-gray-900/80 border border-gray-800 hover:border-green-500/40 rounded-2xl p-5 flex flex-col justify-between transition">
+            return `
+                <div class="border ${borderClass} rounded-2xl p-5 flex flex-col justify-between transition">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="inline-block bg-green-950 border border-green-500/30 text-green-400 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                                ${ev.sport || "Sport"}
-                            </span>
-                            <span class="text-xs font-mono text-gray-400">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                ${badgeLive}
+                                <span class="inline-flex items-center gap-1 bg-green-950 border border-green-500/30 text-green-400 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                    <span>${cfg.emoji}</span>
+                                    <span>${ev.sport || cfg.label}</span>
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-gray-400 whitespace-nowrap">
                                 <i class="fa-regular fa-clock text-green-400 mr-1"></i>${ev.ora || "Programat"}
                             </span>
                         </div>
@@ -235,7 +430,65 @@
                         </div>
                     </div>
                 </div>
-            `).join("");
+            `;
+        }
+
+        function afiseazaEvenimente() {
+            const query = searchInput.value.trim().toLowerCase();
+            clearSearch.classList.toggle("hidden", query.length === 0);
+
+            const filtrate = toateEvenimentele.filter(ev => {
+                const okSport = potrivesteSport(ev, sportSelectat);
+                const text = `${ev.meci || ""} ${ev.canal || ""} ${ev.categorie || ""} ${ev.sport || ""}`.toLowerCase();
+                const okText = !query || text.includes(query);
+                return okSport && okText;
+            });
+
+            statusBar.textContent = `Afișate ${filtrate.length} din ${toateEvenimentele.length} evenimente disponibile`;
+
+            if (filtrate.length === 0) {
+                liveSection.classList.add("hidden");
+                upcomingSection.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            const liveItems = filtrate.filter(esteLive);
+            const liveSet = new Set(liveItems);
+
+            const acum = new Date();
+            const minuteAcum = acum.getHours() * 60 + acum.getMinutes();
+
+            const viitoareItems = filtrate
+                .filter(ev => !liveSet.has(ev))
+                .sort((a, b) => {
+                    const minA = parseMinuteDinZi(a.ora);
+                    const minB = parseMinuteDinZi(b.ora);
+                    const diffA = minA >= minuteAcum ? minA - minuteAcum : minA + 1440 - minuteAcum;
+                    const diffB = minB >= minuteAcum ? minB - minuteAcum : minB + 1440 - minuteAcum;
+                    return diffA - diffB;
+                });
+
+            if (liveItems.length > 0) {
+                liveSection.classList.remove("hidden");
+                liveCount.textContent = `(${liveItems.length})`;
+                liveContainer.innerHTML = liveItems.slice(0, 40).map(ev => cardHtml(ev, true)).join("");
+            } else {
+                liveSection.classList.add("hidden");
+            }
+
+            if (viitoareItems.length > 0) {
+                upcomingSection.classList.remove("hidden");
+                upcomingTitle.textContent = liveItems.length === 0
+                    ? "Niciun eveniment LIVE acum — Urmează în program"
+                    : "Urmează curând";
+                upcomingCount.textContent = `(${viitoareItems.length})`;
+                upcomingContainer.innerHTML = viitoareItems.slice(0, 80).map(ev => cardHtml(ev, false)).join("");
+            } else {
+                upcomingSection.classList.add("hidden");
+            }
         }
 
         async function incarcaDate() {
@@ -243,30 +496,30 @@
                 const res = await fetch(WORKER_URL);
                 const data = await res.json();
                 toateEvenimentele = Array.isArray(data) ? data : (data.evenimente || data.events || []);
+                sincronizeazaFiltre();
                 afiseazaEvenimente();
             } catch (e) {
                 statusBar.textContent = "Eroare la încărcarea programului. Reîncearcă în câteva momente.";
             }
         }
 
+        document.querySelectorAll(".quick-filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                sportSelectat = btn.dataset.sport;
+                sincronizeazaFiltre();
+                afiseazaEvenimente();
+            });
+        });
+
         searchInput.addEventListener("input", afiseazaEvenimente);
         clearSearch.addEventListener("click", () => {
             searchInput.value = "";
             afiseazaEvenimente();
         });
-
-        document.querySelectorAll(".filter-btn").forEach(btn => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll(".filter-btn").forEach(b => {
-                    b.classList.remove("bg-green-500", "text-black", "font-bold");
-                    b.classList.add("bg-gray-900", "text-gray-300", "border", "border-gray-800");
-                });
-                btn.classList.remove("bg-gray-900", "text-gray-300", "border", "border-gray-800");
-                btn.classList.add("bg-green-500", "text-black", "font-bold");
-
-                sportSelectat = btn.dataset.sport;
-                afiseazaEvenimente();
-            });
+        resetSportBtn.addEventListener("click", () => {
+            sportSelectat = "ALL";
+            sincronizeazaFiltre();
+            afiseazaEvenimente();
         });
 
         incarcaDate();
