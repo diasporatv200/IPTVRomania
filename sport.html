@@ -124,7 +124,9 @@
             <input
                 id="searchInput"
                 type="text"
-                placeholder="Exemple: Real Madrid, Universitatea Craiova, Tyson Fury, Carlos Alcaraz..."
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Exemple: Manchester City, Romania, UFC 335, Premier League..."
                 class="w-full bg-gray-900 border-2 border-gray-800 focus:border-green-500 rounded-2xl py-4 pl-12 pr-12 text-white placeholder-gray-500 text-sm sm:text-base outline-none transition glow-green"
             />
             <button id="clearSearch" type="button" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-sm" aria-label="Șterge căutarea">
@@ -246,9 +248,36 @@
             { key: "Alte sporturi", label: "Alte sporturi", emoji: "🏆", match: ["alte", "other", "unspecified", "sport"] }
         ];
 
+        const TARI_ALIASURI = {
+            "romania": ["romania", "românia", "rou", "ro", "liga 1", "superliga", "fcsb", "steaua", "dinamo", "rapid", "cfr cluj", "universitatea craiova", "farul", "sepsi", "uta", "petrolul", "hermannstadt", "botosani", "botoșani", "poli iasi", "poli iași", "otelul", "oțelul", "cluj", "bucuresti", "bucurești", "craiova", "timisoara", "timișoara", "constanta", "constanța", "brasov", "brașov", "sibiu", "arad", "ploiesti", "ploiești", "galati", "galați", "iasi", "iași"],
+            "anglia": ["anglia", "england", "eng", "uk", "premier league", "championship", "fa cup", "efl", "arsenal", "chelsea", "liverpool", "manchester city", "manchester united", "tottenham", "newcastle", "aston villa", "brighton", "everton", "west ham", "fulham", "bournemouth", "crystal palace", "nottingham forest", "sunderland", "wolves", "leicester", "leeds"],
+            "spania": ["spania", "spain", "esp", "la liga", "laliga", "copa del rey", "real madrid", "barcelona", "atletico madrid", "atlético madrid", "sevilla", "valencia", "villarreal", "real sociedad", "real betis", "athletic bilbao", "osasuna", "getafe", "celta vigo", "girona"],
+            "italia": ["italia", "italy", "ita", "serie a", "serie b", "coppa italia", "inter", "ac milan", "milan", "juventus", "napoli", "roma", "as roma", "lazio", "atalanta", "fiorentina", "bologna", "torino", "udinese", "genoa", "verona"],
+            "germania": ["germania", "germany", "ger", "bundesliga", "dfb pokal", "bayern munich", "bayern münchen", "borussia dortmund", "rb leipzig", "bayer leverkusen", "eintracht frankfurt", "stuttgart", "wolfsburg", "hoffenheim", "freiburg", "mainz", "augsburg"],
+            "franta": ["franta", "franța", "france", "fra", "ligue 1", "ligue 2", "coupe de france", "psg", "paris saint-germain", "marseille", "olympique marseille", "lyon", "olympique lyonnais", "monaco", "lille", "rennes", "lens", "nice", "lorient", "brest", "strasbourg", "toulouse", "nantes"]
+        };
+
+        const SINONIME_CAUTARE = {
+            "fotbal": ["fotbal", "football", "soccer"],
+            "football": ["fotbal", "football", "soccer"],
+            "soccer": ["fotbal", "football", "soccer"],
+            "box": ["box", "boxing", "combat", "sporturi de contact"],
+            "mma": ["mma", "ufc", "combat", "sporturi de contact"],
+            "ufc": ["ufc", "mma", "combat", "sporturi de contact"],
+            "baschet": ["baschet", "basketball"],
+            "tenis": ["tenis", "tennis"],
+            "hochei": ["hochei", "hockey"],
+            "volei": ["volei", "volleyball"],
+            "ciclism": ["ciclism", "cycling"],
+            "motorsport": ["motorsport", "formula", "moto", "f1", "motogp"],
+            "vs": ["vs", "v", "@", "-"],
+            "hd": ["hd", "fhd", "4k", "uhd"]
+        };
+
         let toateEvenimentele = [];
         let sportSelectat = "ALL";
         let drawerDeschis = true;
+        let searchDebounceTimer = null;
 
         const sportsDrawer = document.getElementById("sportsDrawer");
         const toggleDrawerBtn = document.getElementById("toggleDrawerBtn");
@@ -277,7 +306,28 @@
 
         toggleDrawerBtn.addEventListener("click", () => setDrawerState(!drawerDeschis));
         document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && drawerDeschis) setDrawerState(false);
+            const isInputFocused = document.activeElement === searchInput ||
+                ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
+
+            if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                searchInput.focus();
+                searchInput.select();
+                return;
+            }
+            if (e.key === "/" && !isInputFocused) {
+                e.preventDefault();
+                searchInput.focus();
+                return;
+            }
+            if (e.key === "Escape") {
+                if (document.activeElement === searchInput && searchInput.value) {
+                    searchInput.value = "";
+                    afiseazaEvenimente();
+                    return;
+                }
+                if (drawerDeschis) setDrawerState(false);
+            }
         });
 
         // Meniu mobil
@@ -290,6 +340,77 @@
             menuIcon.classList.toggle("fa-xmark", !isHidden);
         });
 
+        function normalizeazaText(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9@]+/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function potrivesteTermenInText(text, term) {
+            if (!term) return true;
+            if (text.includes(term)) return true;
+
+            const sin = SINONIME_CAUTARE[term];
+            if (sin && sin.some(s => text.includes(normalizeazaText(s)))) {
+                return true;
+            }
+
+            for (const [taraKey, aliasuri] of Object.entries(TARI_ALIASURI)) {
+                const normAliases = aliasuri.map(a => normalizeazaText(a));
+                if (term === normalizeazaText(taraKey) || normAliases.includes(term)) {
+                    if (normAliases.some(alias => {
+                        if (!alias) return false;
+                        if (alias.length <= 3) {
+                            const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                            return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i").test(text);
+                        }
+                        return text.includes(alias);
+                    })) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function calculeazaRelevanta(ev, queryNorm) {
+            if (!queryNorm) return 0;
+
+            const meciText = normalizeazaText(ev.meci || "");
+            const teamsText = normalizeazaText(Array.isArray(ev.teams) ? ev.teams.join(" ") : "");
+            const catText = normalizeazaText(ev.categorie || "");
+            const canalText = normalizeazaText(ev.canal || "");
+            const sportText = normalizeazaText(ev.sport || "");
+            const fullText = `${meciText} ${teamsText} ${catText} ${canalText} ${sportText}`.trim();
+
+            const phraseMatched = potrivesteTermenInText(fullText, queryNorm);
+            const tokens = queryNorm.split(" ").filter(Boolean);
+            const allTokensMatched = tokens.every(token => potrivesteTermenInText(fullText, token));
+
+            if (!phraseMatched && !allTokensMatched) return -1;
+
+            let score = 0;
+            if (meciText.includes(queryNorm) || teamsText.includes(queryNorm)) score += 100;
+            else if (phraseMatched) score += 60;
+
+            if (meciText.startsWith(queryNorm)) score += 30;
+            if (catText.includes(queryNorm)) score += 20;
+            if (canalText.includes(queryNorm)) score += 15;
+
+            for (const token of tokens) {
+                if (meciText.includes(token) || teamsText.includes(token)) score += 12;
+                else if (catText.includes(token)) score += 7;
+                else if (canalText.includes(token)) score += 5;
+                else if (potrivesteTermenInText(fullText, token)) score += 4;
+            }
+
+            return score;
+        }
+
         function mapEntry(item) {
             if (!item || typeof item !== "object") return item;
             return {
@@ -300,6 +421,13 @@
                 categorie: item.categorie || item.category || item.provider_name || "",
                 canal: item.canal || item.name || item.channel_label || item.title || ""
             };
+        }
+
+        function prioritateLiveSport(ev) {
+            const text = `${ev.sport || ""} ${ev.categorie || ""} ${ev.meci || ""}`.toLowerCase();
+            if (/\b(fotbal|football|soccer)\b/.test(text)) return 0;
+            if (/\b(handbal|handball)\b/.test(text)) return 1;
+            return 2;
         }
 
         function esteLive(ev) {
@@ -446,19 +574,24 @@
         }
 
         function afiseazaEvenimente() {
-            const query = searchInput.value.trim().toLowerCase();
-            clearSearch.classList.toggle("hidden", query.length === 0);
+            const rawQuery = searchInput.value.trim();
+            const queryNorm = normalizeazaText(rawQuery);
+            clearSearch.classList.toggle("hidden", rawQuery.length === 0);
 
-            const filtrate = toateEvenimentele.filter(ev => {
-                const okSport = potrivesteSport(ev, sportSelectat);
-                const text = `${ev.meci || ""} ${ev.canal || ""} ${ev.categorie || ""} ${ev.sport || ""}`.toLowerCase();
-                const okText = !query || text.includes(query);
-                return okSport && okText;
-            });
+            const filtrate = [];
+            for (const ev of toateEvenimentele) {
+                if (!potrivesteSport(ev, sportSelectat)) continue;
+                const scor = calculeazaRelevanta(ev, queryNorm);
+                if (scor < 0) continue;
+                filtrate.push({ ev, scor });
+            }
 
-            statusBar.textContent = `Afișate ${filtrate.length} din ${toateEvenimentele.length} evenimente disponibile`;
+            const totalFiltrate = filtrate.length;
+            statusBar.textContent = rawQuery
+                ? `Afișate ${totalFiltrate} din ${toateEvenimentele.length} evenimente pentru „${rawQuery}”`
+                : `Afișate ${totalFiltrate} din ${toateEvenimentele.length} evenimente disponibile`;
 
-            if (filtrate.length === 0) {
+            if (totalFiltrate === 0) {
                 liveSection.classList.add("hidden");
                 upcomingSection.classList.add("hidden");
                 emptyState.classList.remove("hidden");
@@ -467,21 +600,29 @@
 
             emptyState.classList.add("hidden");
 
-            const liveItems = filtrate.filter(esteLive);
+            const liveItems = filtrate
+                .filter(item => esteLive(item.ev))
+                .sort((a, b) => {
+                    if (queryNorm && b.scor !== a.scor) return b.scor - a.scor;
+                    return prioritateLiveSport(a.ev) - prioritateLiveSport(b.ev);
+                })
+                .map(item => item.ev);
             const liveSet = new Set(liveItems);
 
             const acum = new Date();
             const minuteAcum = acum.getHours() * 60 + acum.getMinutes();
 
             const viitoareItems = filtrate
-                .filter(ev => !liveSet.has(ev))
+                .filter(item => !liveSet.has(item.ev))
                 .sort((a, b) => {
-                    const minA = parseMinuteDinZi(a.ora);
-                    const minB = parseMinuteDinZi(b.ora);
+                    if (queryNorm && b.scor !== a.scor) return b.scor - a.scor;
+                    const minA = parseMinuteDinZi(a.ev.ora);
+                    const minB = parseMinuteDinZi(b.ev.ora);
                     const diffA = minA >= minuteAcum ? minA - minuteAcum : minA + 1440 - minuteAcum;
                     const diffB = minB >= minuteAcum ? minB - minuteAcum : minB + 1440 - minuteAcum;
                     return diffA - diffB;
-                });
+                })
+                .map(item => item.ev);
 
             if (liveItems.length > 0) {
                 liveSection.classList.remove("hidden");
@@ -526,10 +667,15 @@
             });
         });
 
-        searchInput.addEventListener("input", afiseazaEvenimente);
+        searchInput.addEventListener("input", () => {
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(afiseazaEvenimente, 120);
+        });
         clearSearch.addEventListener("click", () => {
+            clearTimeout(searchDebounceTimer);
             searchInput.value = "";
             afiseazaEvenimente();
+            searchInput.focus();
         });
         resetSportBtn.addEventListener("click", () => {
             sportSelectat = "ALL";
@@ -541,4 +687,3 @@
     </script>
 </body>
 </html>
-```[cite: 1]
